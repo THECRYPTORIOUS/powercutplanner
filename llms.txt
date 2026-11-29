@@ -1,0 +1,29 @@
+# Power Cut Planner
+
+> Free, independent UK tools and plain-English guides for getting ready for a power cut: how big a portable power station you need, how long one will run a fridge-freezer, what food and water to keep in, and whether plug-in solar is worth it. Figures are worked out from UK sources and every guide shows the date it was last updated.
+
+Power Cut Planner earns a small commission from Amazon links (see the affiliate disclosure); it doesn't sell anything itself. In a power cut in England, Scotland or Wales, call 105.
+
+## Calculators
+- [Power station calculator](https://powercutplanner.co.uk/): Tick what you'd keep running in a power cut, choose how long, and see how much battery you need and which power stations can actually do it.
+- [Food and water stockpile calculator](https://powercutplanner.co.uk/stockpile-calculator/): Work out how much water and food your family needs for a 3-day emergency, based on the UK government's Be Ready advice. Includes pets, babies and an example shopping list.
+- [How much would plug-in solar save you?](https://powercutplanner.co.uk/plug-in-solar/): Work out what a plug-in solar kit would save you in the UK: yearly savings, payback time and which of 21 kits pays back fastest for your home.
+
+## Guides
+- [Why is the UK government telling us to prepare for power cuts?](https://powercutplanner.co.uk/guides/why-the-government-says-prepare-for-power-cuts/): On 22 October 2026 the government launched Be Ready, a three-year campaign asking every household to be ready to cope for three days without power, water, phones or internet. It names cyber attacks alongside severe weather as the reasons.
+- [What size power station do you need for a power cut?](https://powercutplanner.co.uk/guides/best-power-station-for-a-power-cut/): To keep a fridge-freezer, Wi-Fi, lights and phones going for the three days the government suggests planning for, you need about 5 kWh. A 1 kWh unit covers those for about 14 hours, and a 2 kWh unit for just over a day.
+- [How long will a power station run a fridge-freezer?](https://powercutplanner.co.uk/guides/how-long-will-a-power-station-run-a-fridge-freezer/): A typical 1 kWh power station runs an average UK fridge-freezer for about 20 hours. A 2 kWh unit lasts about a day and a half, and a 4 kWh unit just over 3 days, if the fridge-freezer is the only thing plugged in. An older or bigger fridge-freezer won't last as long.
+- [Can a power station run a gas boiler?](https://powercutplanner.co.uk/guides/can-a-power-station-run-a-gas-boiler/): Usually, yes. A gas boiler needs electricity for its controls, fan and pump, typically around 100 W while it's heating. The catch is that most boilers are wired in rather than plugged in, so you need an electrician to set it up before a power cut, not during one.
+- [Power cut? What to do right now](https://powercutplanner.co.uk/guides/power-cut-what-to-do/): Call 105 to report it (free, England, Scotland and Wales). In Northern Ireland call NIE Networks on 03457 643 643 . Keep the fridge and freezer shut, use torches rather than candles, and never use a barbecue, camping stove or generator indoors. If the cut lasts more than 12 hours you're usually owed compensation automatically.
+- [Power off but your neighbours have power? What to check](https://powercutplanner.co.uk/guides/power-off-but-neighbours-have-power/): If the street lights and next door still have power, the problem is probably in your home. Check your fuse box first, then your prepayment meter if you have one. If both look fine, call 105 . The main fuse and the cable into your home belong to your network operator, and a fault there can cut off your house while next door stays on.
+- [Power cut kit list: what to have ready at home](https://powercutplanner.co.uk/guides/power-cut-kit-list/): For most homes the basics are cheap: a torch with spare batteries, a charged power bank , a battery or wind-up radio , warm layers and blankets, 3 days of water (3 litres per person per day) and food that needs no cooking. Add a battery carbon monoxide alarm if you'll use anything that burns fuel.
+- [Is plug-in solar worth it? What it saves in every part of Great Britain](https://powercutplanner.co.uk/guides/is-plug-in-solar-worth-it/): For most homes with a sunny spot, yes. A single south-facing panel saves about £90 to £110 a year depending on where you live, and a two-panel kit about £140 to £160. At typical kit prices that's a payback of roughly 4 to 5 years. Which way the panels face, shade, and how much power your home uses in the daytime matter far more than where you live.
+- [Do plug-in solar panels work in a power cut?](https://powercutplanner.co.uk/guides/do-plug-in-solar-panels-work-in-a-power-cut/): No. A plug-in solar kit switches itself off as soon as the power goes off, even in bright sunshine, and stays off until the grid comes back. To keep things running in a power cut you need a battery that works on its own, such as a portable power station.
+
+## Compare
+- [Power station league table: price per kWh](https://powercutplanner.co.uk/power-stations/): 20 UK power stations ranked by price per kWh, with weight, output, how long each runs a typical home, and notes on each.
+- [Plug-in solar kits compared: price and payback](https://powercutplanner.co.uk/plug-in-solar/kits/): 21 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
+
+## Optional
+- [About Power Cut Planner](https://powercutplanner.co.uk/about/): Power Cut Planner is an independent UK site that helps households work out what backup power they need.
+- [Affiliate disclosure](https://powercutplanner.co.uk/affiliate-disclosure/): How Power Cut Planner earns money through affiliate links, and what that doesn't change.
