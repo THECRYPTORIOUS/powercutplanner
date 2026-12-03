@@ -167,9 +167,13 @@ h2 { font-size: 1.7rem; line-height: 1.05; }
 }
 .bv li { background-color: var(--night-2) !important; border-color: #000 !important; box-shadow: 0 5px 0 #000 !important; }
 .answer .label { font-family: var(--body); font-weight: 700; color: var(--glow); }
-.bv li:hover, .pcard:hover, .kr:hover, .skc:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink) !important; }
+.kr:hover, .skc:hover { transform: translateY(-3px); box-shadow: 0 8px 0 var(--ink) !important; }
 .bv-kicker, .bv-brand, .pc-brand, .kr-brand, .bf-brand, .bf-kicker, .st-kicker, .sh-kicker, .pc-rank, .kr-rank { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: .06em; }
-.bv-num, .pk-num, .so-big, .sp-big b, .kr-num b, .pc-price b { font-family: var(--display) !important; font-weight: 400 !important; }
+.so-big, .sp-big b, .kr-num b { font-family: var(--display) !important; font-weight: 400 !important; }
+.bf-kicker { margin-bottom: 10px; }
+.bf-pick .alt-note { color: #C9D2F2; }
+/* Buying areas stay plain: prices and specs in the body face, no cartoon numerals, cards don't jump. */
+.bv-num, .pk-num, .pc-price b, .bf-price { font-family: var(--body) !important; font-weight: 700 !important; letter-spacing: 0; }
 .sol-teaser { background: var(--night-2); color: #fff; border-top: var(--toon); border-bottom: var(--toon); }
 .sol-teaser h2 { color: var(--glow); text-shadow: 0 4px 0 var(--ink); }
 .sol-teaser p, .sol-teaser .st-note { color: #DDE3FF; }
@@ -206,5 +210,5 @@ th { background: var(--night); color: #fff; font-family: var(--body); font-weigh
 
 @media (prefers-reduced-motion: reduce) {
   .hero-say, .meter-bulb.pop { animation: none; }
-  .tile:hover, .bv li:hover, .pcard:hover { transform: none; }
+  .tile:hover { transform: none; }
 }
