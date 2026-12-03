@@ -1,6 +1,13 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-03",
   "items": [
+    {
+      "date": "2026-11-30",
+      "title": "Substation fault cuts power to nearly 2,500 in Sheffield city centre",
+      "summary": "Northern Powergrid said a fault at a primary substation serving the S1 area cut supplies to 2,492 homes and businesses from about 2pm on 30 November, knocking out traffic lights and station displays. All customers were reconnected by 4:33pm.",
+      "source": "The Star, Sheffield",
+      "url": "https://www.thestar.co.uk/news/uk-news/power-now-restored-to-thousands-of-sheffield-city-centre-customers-9383608"
+    },
     {
       "date": "2026-11-28",
       "title": "Overhead line fault cuts power to nearly 1,500 west Suffolk properties",
@@ -28,13 +35,6 @@
       "summary": "UK Power Networks said an underground cable fault cut supplies to homes around York Avenue and Weston Drive in Stanmore, Harrow, from just after 4am on 21 November. Thick concrete slowed the repair and pushed the expected fix back to early evening; anyone worried about a vulnerable neighbour can call the network on 0800 316 3105.",
       "source": "Harrow Online",
       "url": "https://harrowonline.org/2026/11/21/stanmore-power-cut-leaves-homes-without-electricity-for-over-11-hours/"
-    },
-    {
-      "date": "2026-11-17",
-      "title": "National Grid says a viral 19 November blackout warning is fake",
-      "summary": "A mocked-up post claiming parts of the UK would lose power from 4pm on Thursday 19 November was shared tens of thousands of times. National Grid says no outage is expected and asks people to report the post and rely on official channels.",
-      "source": "Full Fact",
-      "url": "https://fullfact.org/hoaxes/national-grid-warning-major-UK-blackout-outage-fake/"
     },
     {
       "date": "2026-11-16",
