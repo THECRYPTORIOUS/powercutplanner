@@ -199,7 +199,14 @@ table.fit td:last-child { min-width: 9.5em; }
 .lt-item b { color: var(--meter-ink); font-weight: 600; }
 .lt-item::before { content: "●"; color: #FF5A3C; margin-right: 8px; font-size: .7em; vertical-align: middle; }
 .lt-more { color: var(--meter-ink); text-decoration: none; font-weight: 600; white-space: nowrap; }
-@media (max-width: 640px) { .lt-viewport { flex-basis: 100%; order: 3; } .lt-more { margin-left: auto; } }
+@media (max-width: 640px) {
+  /* One line on phones: LIVE, the count, See all. The full list is in the live panel further down. */
+  .lt-inner { flex-wrap: nowrap; gap: 10px; padding-top: 7px; padding-bottom: 7px; }
+  .lt-viewport { display: none; }
+  .lt-long { display: none; }
+  .lt-count { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .lt-more { margin-left: auto; }
+}
 .live-wrap { margin: 28px 0 8px; }
 .article .live-wrap { margin: 18px 0 22px; }
 .lp-box { background: var(--meter-bg); color: #C9D5DD; border-radius: var(--radius); padding: 18px; border: 1px solid #22323E; border-top: 3px solid #FF5A3C; }

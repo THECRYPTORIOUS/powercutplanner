@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Be ready for 72 hours without power: how big a power station do you need?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://powercutplanner.co.uk/assets/og.png">
-<link rel="stylesheet" href="assets/site.css?v=4d92df2b">
+<link rel="stylesheet" href="assets/site.css?v=b98a6c67">
 <style>
 /* Layout: mobile = readout, picker, matches stacked; desktop = picker left, sticky readout + matches right. */
 :root {
@@ -333,6 +333,27 @@ header.top {
 }
 .big72 span { font-size: .3em; line-height: 1; padding-bottom: .18em; text-transform: uppercase; color: #FFFFFF; letter-spacing: .05em; text-shadow: none; }
 header.top h1 { color: #FFFFFF; font-size: clamp(1.9rem, 5.5vw, 2.8rem); margin: 22px 0 10px; max-width: 18ch; }
+/* Quick start: the four everyday things, pre-ticked, so the first screen gives an answer. */
+.qs { margin: 14px 0 22px; max-width: 34rem; }
+.qs-q { margin: 0 0 8px; font-weight: 700; color: #FFFFFF; font-size: 1.05rem; }
+.qs-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.qs-t { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 74px; padding: 8px 4px;
+  font: inherit; font-weight: 700; font-size: .84rem; line-height: 1.1; text-align: center; cursor: pointer;
+  color: #DDE3FF; background: rgba(255,255,255,.06); border: 2.5px solid rgba(255,255,255,.55); border-radius: 14px; }
+.qs-t[aria-pressed="true"] { color: var(--ink, #17141C); background: var(--glow, #FFD23F); border-color: var(--ink, #17141C); box-shadow: 0 3px 0 #000; }
+.qs-t:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.qs-ic svg { width: 24px; height: 24px; display: block; }
+.qs-ans { margin: 12px 0 10px; color: #DDE3FF; font-size: 1.05rem; }
+.qs-ans b { font-family: var(--display); font-weight: 400; color: var(--glow, #FFD23F); font-size: 1.6rem; letter-spacing: .01em; }
+.qs-go { display: block; text-align: center; padding: 13px 16px; font-size: 1.05rem; }
+.qs-more { display: inline-block; margin-top: 10px; color: #FFFFFF; font-weight: 600; font-size: .95rem; text-decoration-color: var(--glow, #FFD23F); }
+@media (max-width: 560px) {
+  header.top { padding-top: 18px; }
+  .alert-tag { margin-bottom: 8px; font-size: .74rem; }
+  .big72 { font-size: clamp(5.5rem, 26vw, 11rem); }
+  header.top h1 { font-size: 1.75rem; margin: 14px 0 0; }
+  .qs { margin-top: 12px; }
+}
 header.top .lede { color: #C9D5DD; }
 header.top .lede a { color: #FFFFFF; text-decoration-color: var(--meter-ink); }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
@@ -534,12 +555,21 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
       <div class="big72" aria-label="72 hours"><b id="h72">72</b><span>hours</span></div>
       <p class="kicker">without power, water, phones or internet</p>
       <h1>How big a power station do you need?</h1>
-      <p class="lede">The government's new <a href="https://www.gov.uk/government/news/households-encouraged-to-take-small-simple-steps-to-stay-prepared-in-an-emergency">Be Ready campaign</a> asks every UK household to plan for three days without power, naming cyber attacks alongside severe weather. A typical 1 kWh power station won't get a fridge-freezer, Wi-Fi and lights through even one.</p>
-      <div class="hero-ctas">
-        <a class="btn-amber" href="#calc">Work out what you need</a>
-        <a class="btn-ghost btn-kit" href="guides/power-cut-kit-list/">Power cut kit list →</a>
+      <div class="qs" id="qs">
+        <p class="qs-q" id="qs-q">What would you keep running?</p>
+        <div class="qs-tiles" role="group" aria-labelledby="qs-q">
+          <button type="button" class="qs-t" data-id="fridgefreezer" aria-pressed="true"><span class="qs-ic"></span>Fridge-freezer</button>
+          <button type="button" class="qs-t" data-id="router" aria-pressed="true"><span class="qs-ic"></span>Wi-Fi</button>
+          <button type="button" class="qs-t" data-id="lights" aria-pressed="true"><span class="qs-ic"></span>Lights</button>
+          <button type="button" class="qs-t" data-id="phones" aria-pressed="true"><span class="qs-ic"></span>Phones</button>
+        </div>
+        <p class="qs-ans" aria-live="polite">You need about <b id="qs-num">5.3 kWh</b> <span id="qs-for">for 3 days</span></p>
+        <a class="btn-amber qs-go" href="#matches">See which power stations can do it</a>
+        <a class="qs-more" href="#calc">Add more, like a boiler, TV or freezer &rarr;</a>
       </div>
+      <p class="lede">The government's new <a href="https://www.gov.uk/government/news/households-encouraged-to-take-small-simple-steps-to-stay-prepared-in-an-emergency">Be Ready campaign</a> asks every UK household to plan for three days without power, naming cyber attacks alongside severe weather. A typical 1 kWh power station won't get a fridge-freezer, Wi-Fi and lights through even one.</p>
       <p class="now-link"><a href="guides/power-cut-what-to-do/"><span aria-hidden="true">⚡</span> Power cut right now? What to do →</a></p>
+      <p class="now-link sol-link"><a href="guides/power-cut-kit-list/"><span aria-hidden="true">🔦</span> Power cut kit list →</a></p>
       <p class="now-link sol-link"><a href="guides/why-the-government-says-prepare-for-power-cuts/"><span aria-hidden="true">🏛</span> Why the government says prepare →</a></p>
       <p class="now-link sol-link"><a href="black-friday-power-station-deals/"><span aria-hidden="true">🏷</span> Best-value power stations this winter →</a></p>
       <p class="now-link sol-link"><a href="plug-in-solar/"><span aria-hidden="true">☀</span> New: would plug-in solar save you money? →</a></p>
@@ -1300,7 +1330,31 @@ function update() {
   renderProducts(r);
   renderNotes(r);
   simRefresh(r);
+  qsRefresh(r);
   saveToUrl();
+}
+
+/* ---------- Quick start in the hero ---------- */
+function buildQuick() {
+  for (const b of document.querySelectorAll(".qs-t")) {
+    const id = b.dataset.id;
+    b.querySelector(".qs-ic").innerHTML = iconSvg(id, "qs-svg");
+    b.addEventListener("click", () => {
+      const on = !state.sel[id].on;
+      state.sel[id].on = on; state.touched = true;
+      const cb = document.getElementById("cb-" + id); if (cb) cb.checked = on;
+      update();
+    });
+  }
+}
+function qsRefresh(r) {
+  for (const b of document.querySelectorAll(".qs-t")) b.setAttribute("aria-pressed", String(!!state.sel[b.dataset.id].on));
+  const num = document.getElementById("qs-num"), forEl = document.getElementById("qs-for");
+  if (!num) return;
+  if (r.dailyWh === 0) { num.textContent = "nothing yet"; forEl.textContent = "– tap what you'd keep running"; return; }
+  const big = energyBig(r.neededWh);
+  num.textContent = big.n + " " + big.u;
+  forEl.textContent = "for " + durationLabel(state.hours);
 }
 
 function renderProducts(r) {
@@ -1851,6 +1905,7 @@ function setupDock() {
     dock.classList.toggle("hide", visible.size > 0);
   }, { threshold: 0.15 });
   io.observe(meter); io.observe(matches);
+  const qs = document.getElementById("qs"); if (qs) io.observe(qs);
 }
 
 /* ---------- Boot ---------- */
@@ -1862,6 +1917,7 @@ function start(saved) {
   }
   loadFromUrl();
   buildInputs();
+  buildQuick();
   buildLabels();
   setupSim();
   update();
@@ -1872,7 +1928,7 @@ function start(saved) {
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
-<script src="assets/live.js?v=43b6b9bc" defer></script>
+<script src="assets/live.js?v=bfb43086" defer></script>
 <script src="assets/toon.js?v=f9f2bdd3" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ab4fe1ac2bb4e9dbfe66a6a02d38278"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

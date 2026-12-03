@@ -105,10 +105,11 @@
     var homes = list.reduce(function (s, c) { return s + (c.homes || 0); }, 0);
     var count = list.length;
     var headline = count + " unplanned power cut" + (count === 1 ? "" : "s") + " right now";
+    var headlineHtml = count + '<span class="lt-long"> unplanned</span> power cut' + (count === 1 ? "" : "s") + " right now";
     var t = document.getElementById("live-ticker");
     if (t) {
       t.hidden = false;
-      t.querySelector(".lt-count").textContent = headline;
+      t.querySelector(".lt-count").innerHTML = headlineHtml;
       var track = t.querySelector(".lt-items");
       var items = list.slice(0, 14).map(function (c) { return '<span class="lt-item">' + itemHtml(c, false) + "</span>"; }).join("");
       track.innerHTML = items + (reduced ? "" : items);
