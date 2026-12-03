@@ -280,6 +280,40 @@ h2 {
 }
 .btn:hover { background: var(--lamp); color: #1A1200; }
 .small { font-size: .8rem; color: var(--muted); }
+/* Budget picker and the best model for the money */
+.budget { margin: 0 0 14px; }
+.bd-q { margin: 0 0 8px; font-weight: 700; }
+.bd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.bd-c { font: inherit; font-weight: 700; font-size: .9rem; padding: 8px 12px; border-radius: 12px; cursor: pointer;
+  color: var(--ink, #17141C); background: var(--surface, #fff); border: 2.5px solid var(--ink, #17141C); box-shadow: 0 2px 0 var(--ink, #17141C); }
+.bd-c[aria-pressed="true"] { background: var(--night, #0F1A44); color: var(--glow, #FFD23F); }
+.bd-card { margin-top: 12px; padding: 14px; border: 2.5px solid var(--ink, #17141C); border-radius: 16px; background: #FFF4C2; }
+.bd-k { margin: 0; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.bd-name { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.3; }
+.bd-name small { display: block; color: var(--muted); font-size: .85rem; }
+.bd-run { margin: 8px 0 0; }
+.bd-run b { font-weight: 700; }
+.bd-run .yes { color: var(--good); font-weight: 700; }
+.bd-tips { margin: 10px 0 0; font-size: .95rem; }
+.bd-tips p { margin: 0 0 4px; font-weight: 700; }
+.bd-tips ul { margin: 0; padding-left: 18px; }
+.bd-tips li { margin: 2px 0; }
+.bd-food, .bd-up { margin: 8px 0 0; font-size: .9rem; color: var(--muted); }
+.bd-acts { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.bd-acts .btn { display: inline-block; padding: 10px 14px; }
+.bd-none { margin: 0; }
+/* Cheap basics */
+.basics { margin-top: 18px; padding: 14px; border: 2.5px dashed var(--ink, #17141C); border-radius: 16px; }
+.basics h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.bs-sub { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+.bs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bs-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.bs-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.bs-list b { display: block; }
+.bs-list span { font-size: .88rem; color: var(--muted); }
+.bs-list a.kit-amz { padding: 8px 12px; font-size: .88rem; white-space: nowrap; text-align: center; }
+@media (max-width: 420px) { .bs-list li { grid-template-columns: 1fr; } .bs-list a.kit-amz { justify-self: start; } }
+.bs-foot { margin: 12px 0 0; font-weight: 600; }
 .show-all { margin-top: 12px; width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--line); background: transparent; color: var(--ink); font: 600 .92rem var(--body); cursor: pointer; }
 .show-all:hover { border-color: var(--lamp); background: var(--lamp-soft); }
 
@@ -660,8 +694,26 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
         <span><i style="background:var(--lamp)"></i>Runs out early</span>
         <span><i style="background:repeating-linear-gradient(135deg,var(--bad) 0 4px,transparent 4px 7px)"></i>Not powerful enough</span>
       </div>
+      <div class="budget" id="budget">
+        <p class="bd-q" id="bd-q">What's your budget?</p>
+        <div class="bd-chips" role="group" aria-labelledby="bd-q">
+          <button type="button" class="bd-c" data-b="0" aria-pressed="true">Any</button>
+          <button type="button" class="bd-c" data-b="300" aria-pressed="false" aria-label="Up to £300">£300</button>
+          <button type="button" class="bd-c" data-b="600" aria-pressed="false" aria-label="Up to £600">£600</button>
+          <button type="button" class="bd-c" data-b="1000" aria-pressed="false" aria-label="Up to £1,000">£1,000</button>
+          <button type="button" class="bd-c" data-b="2000" aria-pressed="false" aria-label="Up to £2,000">£2,000</button>
+          <button type="button" class="bd-c" data-b="3000" aria-pressed="false" aria-label="Up to £3,000">£3,000</button>
+        </div>
+        <div class="bd-card" id="bd-card" aria-live="polite" hidden></div>
+      </div>
       <ul class="pps" id="pps"></ul>
       <div id="pp-more"></div>
+      <section class="basics" id="basics" aria-labelledby="basics-h">
+        <h3 id="basics-h">Not ready to buy a power station?</h3>
+        <p class="bs-sub">Start with the cheap basics. They won't run a fridge, but they cover the things people miss most in a power cut.</p>
+        <ul class="bs-list" id="bs-list"></ul>
+        <p class="bs-foot"><a href="guides/power-cut-kit-list/">See the full power cut kit list &rarr;</a></p>
+      </section>
       <p class="small" style="margin:12px 0 0">Prices are the lowest we found from the brand or a major UK retailer on 3 December 2026, and say when a model is a pre-order. Prices change often, so check today's price before you buy. <a href="power-stations/">Compare every model by price per kWh →</a></p>
     </div>
   </section>
@@ -854,6 +906,15 @@ const AMAZON = {
   "anker-f3800": "https://www.amazon.co.uk/s?k=Anker+SOLIX+F3800&tag=powercutplan-21"
 };
 
+const KIT_LINKS = {
+  "powerbank": "https://www.amazon.co.uk/s?k=power+bank+20000mAh&tag=powercutplan-21",
+  "lantern": "https://www.amazon.co.uk/s?k=LED+camping+lantern+battery&tag=powercutplan-21",
+  "routerups": "https://www.amazon.co.uk/s?k=mini+UPS+wifi+router+12V&tag=powercutplan-21",
+  "thermometer": "https://www.amazon.co.uk/s?k=fridge+freezer+thermometer&tag=powercutplan-21",
+  "radio": "https://www.amazon.co.uk/s?k=wind+up+radio+FM+battery&tag=powercutplan-21",
+  "headtorch": "https://www.amazon.co.uk/s?k=head+torch+rechargeable&tag=powercutplan-21"
+};
+
 const PRODUCTS = [
   {
     "id": "ecoflow-river3plus",
@@ -864,7 +925,8 @@ const PRODUCTS = [
     "surge": 1200,
     "rrp": 219,
     "where": "EcoFlow UK store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "bluetti-elite100v2",
@@ -875,7 +937,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 599,
     "where": "Bluetti UK store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "jackery-1000v2",
@@ -886,7 +949,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 499,
     "where": "Jackery UK store (pre-order, ships mid-January)",
-    "bundle": false
+    "bundle": false,
+    "stock": "pre"
   },
   {
     "id": "dji-power1000v2",
@@ -897,7 +961,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 529,
     "where": "DJI Store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "ecoflow-delta3plus",
@@ -908,7 +973,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 699,
     "where": "PriceSpy (lowest listed)",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "jackery-1000plus-v2",
@@ -919,7 +985,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 649,
     "where": "Jackery UK store (pre-order, ships early January)",
-    "bundle": false
+    "bundle": false,
+    "stock": "pre"
   },
   {
     "id": "anker-c1000-gen2",
@@ -930,7 +997,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 999,
     "where": "Anker UK store (sold out; pre-orders ship from 9 January)",
-    "bundle": false
+    "bundle": false,
+    "stock": "pre"
   },
   {
     "id": "jackery-2000v2",
@@ -941,7 +1009,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 899,
     "where": "Jackery UK store (new edition, pre-order, ships mid-February)",
-    "bundle": false
+    "bundle": false,
+    "stock": "pre"
   },
   {
     "id": "bluetti-elite200v2",
@@ -952,7 +1021,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 899,
     "where": "Bluetti UK store (out of stock when we checked)",
-    "bundle": false
+    "bundle": false,
+    "stock": "out"
   },
   {
     "id": "ecoflow-delta2max",
@@ -963,7 +1033,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 1199,
     "where": "PriceSpy (lowest listed)",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "dji-power2000",
@@ -974,7 +1045,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 899,
     "where": "DJI Store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "ecoflow-delta3max",
@@ -985,7 +1057,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 1199,
     "where": "EcoFlow UK store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "jackery-2000plus-v2",
@@ -996,7 +1069,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 999,
     "where": "Jackery UK store (pre-order, ships end of January)",
-    "bundle": false
+    "bundle": false,
+    "stock": "pre"
   },
   {
     "id": "anker-c2000-gen2",
@@ -1007,7 +1081,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 1499.99,
     "where": "Anker UK store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "jackery-3000-v2",
@@ -1018,7 +1093,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 1599,
     "where": "Jackery UK store (pre-order, ships end of December)",
-    "bundle": false
+    "bundle": false,
+    "stock": "pre"
   },
   {
     "id": "anker-f3000",
@@ -1029,7 +1105,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 1999,
     "where": "Argos",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "jackery-2000plus-v2-bp",
@@ -1040,7 +1117,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 2099,
     "where": "Jackery UK store (bundle)",
-    "bundle": true
+    "bundle": true,
+    "stock": null
   },
   {
     "id": "jackery-2000plus-v2-2bp",
@@ -1051,7 +1129,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 2949,
     "where": "Jackery UK store (bundle)",
-    "bundle": true
+    "bundle": true,
+    "stock": null
   },
   {
     "id": "ecoflow-deltapro3",
@@ -1062,7 +1141,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 2799,
     "where": "EcoFlow UK store",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   },
   {
     "id": "anker-f3800",
@@ -1073,7 +1153,8 @@ const PRODUCTS = [
     "surge": null,
     "rrp": 2599,
     "where": "Argos",
-    "bundle": false
+    "bundle": false,
+    "stock": null
   }
 ];
 
@@ -1206,7 +1287,7 @@ function durationLabel(hours) { return DURATIONS.find(d => d.hours === hours).la
 function defaultState() {
   const sel = {};
   for (const a of APPLIANCES) sel[a.id] = { on: !!a.on, qty: a.qty || 1, kwhYear: 0 };
-  return { sel, hours: 72, showAll: false, tierId: null, touched: false };
+  return { sel, hours: 72, showAll: false, tierId: null, touched: false, budget: 0 };
 }
 let state = defaultState();
 
@@ -1331,7 +1412,92 @@ function update() {
   renderNotes(r);
   simRefresh(r);
   qsRefresh(r);
+  renderBudget(r);
+  renderBasics();
   saveToUrl();
+}
+
+/* ---------- Budget: the best power station for the money ---------- */
+const BUDGETS = [300, 600, 1000, 2000, 3000];
+const SHORT = { fridgefreezer: "the fridge-freezer", router: "the Wi-Fi router", lights: "the lamps", phones: "phone charging (use a power bank instead)",
+  starlink: "Starlink", tv: "the TV", cctv: "the CCTV", cpap: "the CPAP machine", campfridge: "the camping fridge", boiler: "the boiler" };
+function shortName(a) { return SHORT[a.id] || "the " + a.name.charAt(0).toLowerCase() + a.name.slice(1); }
+function budgetPick(sel, budget) {
+  const rr = calculate(sel, state.hours);
+  const ok = rr.products.filter(p => p.rrp <= budget && p.powerOk && p.stock !== "out");   // only things you can order
+  if (!ok.length) return { rr, best: null };
+  const covers = ok.filter(p => p.lastsOk).sort((a, b) => a.rrp - b.rrp);
+  const best = covers[0] || ok.sort((a, b) => (b.runtimeH - a.runtimeH) || (a.rrp - b.rrp))[0];
+  return { rr, best };
+}
+function setupBudget() {
+  for (const b of document.querySelectorAll(".bd-c")) {
+    b.addEventListener("click", () => { state.budget = parseInt(b.dataset.b, 10) || 0; state.touched = true; state.showAll = false; update(); });
+  }
+}
+function renderBudget(r) {
+  for (const b of document.querySelectorAll(".bd-c")) b.setAttribute("aria-pressed", String((parseInt(b.dataset.b, 10) || 0) === state.budget));
+  const card = document.getElementById("bd-card");
+  if (!card) return;
+  if (!state.budget || r.dailyWh === 0) { card.hidden = true; card.innerHTML = ""; return; }
+  card.hidden = false;
+  const dl = durationLabel(state.hours);
+  const money = "£" + nf.format(state.budget);
+  const { best } = budgetPick(state.sel, state.budget);
+  if (!best) {
+    const big = r.burstW ? "Your " + r.burstName + " needs about " + nf.format(r.burstW) + " W on its own." : "Everything you've ticked needs about " + nf.format(r.outputW) + " W at once.";
+    card.innerHTML = '<p class="bd-k">Up to ' + escapeHtml(money) + '</p><p class="bd-none">Nothing at this price is powerful enough for everything you\'ve ticked. ' + escapeHtml(big) + ' Untick it, or try a bigger budget.</p>';
+    return;
+  }
+  let html = '<p class="bd-k">Best up to ' + escapeHtml(money) + '</p>' +
+    '<p class="bd-name"><b>' + escapeHtml(best.brand + " " + best.name) + '</b><small>£' + escapeHtml(nf.format(best.rrp)) + (best.where ? " at " + escapeHtml(best.where) : "") + '</small></p>';
+  if (best.lastsOk) {
+    html += '<p class="bd-run"><span class="yes">Covers the full ' + escapeHtml(dl) + '.</span> It runs everything you\'ve ticked for ' + escapeHtml(durationText(best.runtimeH)) + '.</p>';
+  } else {
+    html += '<p class="bd-run">Runs everything you\'ve ticked for <b>' + escapeHtml(durationText(best.runtimeH)) + '</b> of your ' + escapeHtml(dl) + '.</p>';
+    const tips = [];
+    for (const a of APPLIANCES) {
+      if (!state.sel[a.id].on) continue;
+      const sel2 = JSON.parse(JSON.stringify(state.sel)); sel2[a.id].on = false;
+      const r2 = calculate(sel2, state.hours);
+      if (r2.dailyWh === 0) continue;
+      const p2 = r2.products.find(p => p.id === best.id);
+      if (!p2 || !p2.powerOk) continue;
+      tips.push({ a, h: p2.runtimeH, gain: p2.runtimeH - best.runtimeH });
+    }
+    tips.sort((x, y) => y.gain - x.gain);
+    const top = tips.filter(t => t.gain >= 1).slice(0, 2);
+    if (top.length) {
+      html += '<div class="bd-tips"><p>To make it last longer:</p><ul>' + top.map(t =>
+        '<li>Without ' + escapeHtml(shortName(t.a)) + ': ' + escapeHtml(durationText(t.h)) + (t.h >= state.hours ? ', the full ' + escapeHtml(dl) : '') + '</li>').join("") + '</ul></div>';
+      if (top.some(t => t.a.comp)) html += '<p class="bd-food">Food tip: with the doors shut a fridge stays cold for up to about 4 hours, and a full freezer keeps food frozen for about 48 hours (24 if half full), so you can switch it off for a few hours at a time.</p>';
+    }
+    const full = r.products.filter(p => p.ok && p.stock !== "out").sort((a, b) => a.rrp - b.rrp)[0];
+    if (full && full.rrp > state.budget) html += '<p class="bd-up">The cheapest that covers the full ' + escapeHtml(dl) + ' is the ' + escapeHtml(full.brand + " " + full.name) + ' at £' + escapeHtml(nf.format(full.rrp)) + '.</p>';
+  }
+  const amz = typeof AMAZON !== "undefined" && AMAZON[best.id];
+  if (amz) html += '<div class="bd-acts"><a class="btn" href="' + escapeHtml(amz) + '" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a></div>';
+  card.innerHTML = html;
+}
+
+/* ---------- Cheap basics, matched to what's ticked ---------- */
+const BASICS = [
+  { id: "powerbank", show: s => s.phones.on, name: "Power bank", why: "Charges a typical phone 3 to 4 times. Look for about 20,000 mAh." },
+  { id: "lantern", show: s => s.lights.on, name: "LED lantern", why: "Lights a whole room. Pick one with a low setting that runs for days." },
+  { id: "routerups", show: s => s.router.on, name: "Mini UPS for your router", why: "A small battery box that keeps Wi-Fi on for a few hours. Check it matches your router's plug (usually 12 V). Full fibre needs one with two outputs, for the fibre box too." },
+  { id: "thermometer", show: s => s.fridgefreezer.on || s.fridge.on || s.freezer.on, name: "Fridge thermometer", why: "Tells you whether food is still safe when the power comes back, instead of guessing." },
+  { id: "radio", show: () => true, name: "Wind-up or battery radio", why: "News and updates when phone signal and broadband go down with the power." },
+  { id: "headtorch", show: () => true, name: "Head torch", why: "Hands free for the fuse box, cooking or bedtime, and safer than candles." }
+];
+function renderBasics() {
+  const ul = document.getElementById("bs-list");
+  if (!ul || typeof KIT_LINKS === "undefined") return;
+  const picks = BASICS.filter(b => b.show(state.sel) && KIT_LINKS[b.id]).slice(0, 4);
+  const key = picks.map(b => b.id).join(",");
+  if (ul.dataset.k === key) return;
+  ul.dataset.k = key;
+  ul.innerHTML = picks.map(b => '<li><div><b>' + escapeHtml(b.name) + '</b><span>' + escapeHtml(b.why) + '</span></div>' +
+    '<a class="kit-amz" href="' + escapeHtml(KIT_LINKS[b.id]) + '" rel="sponsored nofollow noopener" target="_blank" aria-label="See ' + escapeHtml(b.name.toLowerCase()) + ' options on Amazon">See on Amazon</a></li>').join("");
 }
 
 /* ---------- Quick start in the hero ---------- */
@@ -1363,7 +1529,9 @@ function renderProducts(r) {
   const target = state.hours;
   const axisMax = target * 1.5;
   const step = target <= 12 ? 6 : 24;
-  const sorted = [...r.products].sort((a, b) => (b.ok - a.ok) || (a.ok ? a.rrp - b.rrp : b.runtimeH - a.runtimeH));
+  const pool = state.budget ? r.products.filter(p => p.rrp <= state.budget) : r.products;
+  const sold = p => (p.stock === "out" ? 1 : 0);   // sold-out models go to the end of their group
+  const sorted = [...pool].sort((a, b) => (b.ok - a.ok) || (sold(a) - sold(b)) || (a.ok ? a.rrp - b.rrp : b.runtimeH - a.runtimeH));
   let idx = 0;
   for (const p of sorted) {
     const li = document.createElement("li");
@@ -1428,7 +1596,8 @@ function renderProducts(r) {
     more.append(b);
   }
   document.getElementById("matches-sub").textContent =
-    "Bars show how long each one would run everything you've ticked. The black line marks " + durationLabel(target) + ".";
+    "Bars show how long each one would run everything you've ticked. The black line marks " + durationLabel(target) + "." +
+    (state.budget ? " Showing the " + sorted.length + " models up to £" + nf.format(state.budget) + "." : "");
 }
 
 function renderNotes(r) {
@@ -1845,7 +2014,7 @@ function encodeState() {
   const parts = [];
   for (const a of APPLIANCES) { const s = state.sel[a.id]; if (s.on) parts.push(a.qty ? a.id + "." + s.qty : a.id); }
   const lb = APPLIANCES.filter(a => a.label && state.sel[a.id].kwhYear > 0).map(a => a.id + "." + state.sel[a.id].kwhYear);
-  return "d=" + state.hours + "&a=" + parts.join(",") + (lb.length ? "&lb=" + lb.join(",") : "") + (state.tierId ? "&p=" + state.tierId : "");
+  return "d=" + state.hours + "&a=" + parts.join(",") + (lb.length ? "&lb=" + lb.join(",") : "") + (state.tierId ? "&p=" + state.tierId : "") + (state.budget ? "&b=" + state.budget : "");
 }
 function shareData() {
   const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : "https://powercutplanner.co.uk/";
@@ -1891,6 +2060,8 @@ function loadFromUrl() {
     }
   }
   if (q.get("p") && PRODUCTS.some(x => x.id === q.get("p"))) state.tierId = q.get("p");
+  const b = parseInt(q.get("b"), 10);
+  if (BUDGETS.includes(b)) state.budget = b;
 }
 
 /* ---------- Mobile dock ---------- */
@@ -1918,6 +2089,7 @@ function start(saved) {
   loadFromUrl();
   buildInputs();
   buildQuick();
+  setupBudget();
   buildLabels();
   setupSim();
   update();
