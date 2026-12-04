@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/fonts/fredoka-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/luckiest-guy-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css?v=b98a6c67">
-<link rel="stylesheet" href="../../assets/toon.css?v=f9f2bdd3">
+<link rel="stylesheet" href="../../assets/toon.css?v=93d3c1a5">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://powercutplanner.co.uk/#org","name":"Power Cut Planner","url":"https://powercutplanner.co.uk/","logo":{"@type":"ImageObject","url":"https://powercutplanner.co.uk/icon-512.png","width":512,"height":512},"description":"Power Cut Planner is an independent UK site that helps households work out what backup power they need.","email":"hello.powercutplanner@outlook.com","areaServed":"GB","sameAs":["https://www.tiktok.com/@powercutplanner"]},{"@type":"WebSite","@id":"https://powercutplanner.co.uk/#website","url":"https://powercutplanner.co.uk/","name":"Power Cut Planner","inLanguage":"en-GB","publisher":{"@id":"https://powercutplanner.co.uk/#org"}},{"@type":"WebPage","@id":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/#page","url":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/","name":"Power cut? What to do right now (UK)","description":"Call 105 (NI: 03457 643 643), keep the freezer shut, never use a BBQ or generator indoors, and check the compensation you're owed after 12 hours.","isPartOf":{"@id":"https://powercutplanner.co.uk/#website"},"inLanguage":"en-GB","primaryImageOfPage":{"@type":"ImageObject","url":"https://powercutplanner.co.uk/assets/og.png"},"breadcrumb":{"@id":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/#breadcrumb"},"dateModified":"2026-11-16"},{"@type":"BreadcrumbList","@id":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://powercutplanner.co.uk/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://powercutplanner.co.uk/guides/"},{"@type":"ListItem","position":3,"name":"Power cut? What to do right now","item":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/"}]},{"@type":"Article","@id":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/#article","headline":"Power cut? What to do right now","description":"Call 105 (NI: 03457 643 643), keep the freezer shut, never use a BBQ or generator indoors, and check the compensation you're owed after 12 hours.","image":"https://powercutplanner.co.uk/assets/og.png","author":{"@id":"https://powercutplanner.co.uk/#org"},"publisher":{"@id":"https://powercutplanner.co.uk/#org"},"mainEntityOfPage":{"@id":"https://powercutplanner.co.uk/guides/power-cut-what-to-do/#page"},"isPartOf":{"@id":"https://powercutplanner.co.uk/#website"},"inLanguage":"en-GB","dateModified":"2026-11-16","abstract":"Call 105 to report it (free, England, Scotland and Wales). In Northern Ireland call NIE Networks on 03457 643 643 . Keep the fridge and freezer shut, use torches rather than candles, and never use a barbecue, camping stove or generator indoors. If the cut lasts more than 12 hours you're usually owed compensation automatically."}]}</script>
 </head>
 <body>
@@ -40,6 +40,15 @@
 <p><b>Call 105</b> to report it (free, England, Scotland and Wales). In Northern Ireland call <b>NIE Networks on 03457 643 643</b>. Keep the fridge and freezer shut, use torches rather than candles, and never use a barbecue, camping stove or generator indoors. If the cut lasts more than 12 hours you're usually owed compensation automatically.</p></div>
 
 <section class="live-wrap" id="live" aria-labelledby="live-h">
+  <div class="pc-box" id="pc-box">
+    <h2 id="pc-h">Power cuts near you</h2>
+    <form class="pc-form" id="pc-form" autocomplete="on">
+      <label for="pc-in">Your postcode</label>
+      <div class="pc-row"><input id="pc-in" name="postcode" type="text" inputmode="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. BS16 1AA" maxlength="9" required><button type="submit">Check</button></div>
+    </form>
+    <p class="pc-small">We only use the first half of your postcode, and it's saved on this device so you can check again in one tap.</p>
+    <div class="pc-out" id="pc-out" aria-live="polite"></div>
+  </div>
   <div class="lp-box" id="live-panel" hidden>
     <div class="lp-head"><h2 id="live-h"><span class="lt-dot" aria-hidden="true"></span>Live power cuts</h2><span class="lp-updated"></span></div>
     <div class="lp-stats">
@@ -111,10 +120,11 @@
 <p><a class="cta" href="../../">Work out what size you'd need →</a></p>
 
 <p class="meta">Sources: <a href="https://www.ofgem.gov.uk/power-cuts">Ofgem</a>, <a href="https://www.gov.uk/government/publications/food-safety-in-a-power-cut-advice-for-consumers/food-safety-in-a-power-cut-advice-for-consumers">Food Standards Agency</a>, <a href="https://www.powercut105.com/">Power Cut 105</a>, <a href="https://www.nienetworks.co.uk/">NIE Networks</a>.</p>
-</article><script src="../../assets/live.js?v=bfb43086" defer></script>
+</article><script src="../../assets/live.js?v=0e356436" defer></script>
 </main>
 <div class="toon-foot"><div class="wrap"><img src="../../assets/mascot/mascot-wave.svg" alt="" width="110" height="140" loading="lazy"><p>Flicky says: stay switched on.<small>Watch Flicky's power cut cartoons on <a href="https://www.tiktok.com/@powercutplanner" rel="me noopener" target="_blank">TikTok @powercutplanner</a>.</small></p></div></div>
 <footer class="site-foot"><div class="wrap"><nav aria-label="Footer"><a href="../../about/">About</a><a href="../../affiliate-disclosure/">Affiliate disclosure</a><a href="../../privacy/">Privacy</a><a href="mailto:hello.powercutplanner@outlook.com">Contact</a><a href="https://www.tiktok.com/@powercutplanner" rel="me noopener" target="_blank">TikTok</a></nav><p>Power Cut Planner is an independent UK guide. Some links may earn us a commission if you buy, at no extra cost to you. As an Amazon Associate, Power Cut Planner earns from qualifying purchases. <a href="../../affiliate-disclosure/">How we make money</a>.</p><p>To report a power cut, call 105 free in England, Scotland and Wales.</p><p>© 2026 Power Cut Planner</p></div></footer>
+<script src="/assets/extras.js?v=2ee13926" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ab4fe1ac2bb4e9dbfe66a6a02d38278"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

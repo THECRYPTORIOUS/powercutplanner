@@ -12,6 +12,9 @@
   // National Grid's portal doesn't send CORS headers, so this one is loaded as JSONP (CKAN supports ?callback=).
   var NGED = "https://connecteddata.nationalgrid.co.uk/api/3/action/datastore_search?resource_id=292f788f-4339-455b-8cc0-153e14509d4d&limit=1000&filters=" +
     encodeURIComponent(JSON.stringify({ Planned: "false" }));
+  var UKPN_PLANNED = UKPN.replace(encodeURIComponent('powercuttype = "Unplanned"'), encodeURIComponent('powercuttype = "Planned"'));
+  var NPG_PLANNED = NPG.replace(encodeURIComponent('natureofoutage != "Planned Work on System"'), encodeURIComponent('natureofoutage = "Planned Work on System"'));
+  var NGED_PLANNED = NGED.replace(encodeURIComponent(JSON.stringify({ Planned: "false" })), encodeURIComponent(JSON.stringify({ Planned: "true" })));
   var REFRESH_MS = 3 * 60 * 1000;
   var jsonpN = 0;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,13 +56,13 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  function normalise(ukpn, npg, nged) {
+  function normalise(ukpn, npg, nged, planned) {
     var out = [];
     (ukpn || []).forEach(function (r) {
       var pcs = String(r.postcodesaffected || "").split(";").map(district).filter(Boolean);
       var uniq = pcs.filter(function (p, i) { return pcs.indexOf(p) === i; });
       out.push({
-        id: r.incidentreference, place: title(r.operatingzone), pc: uniq.slice(0, 2).join(", "),
+        id: r.incidentreference, place: title(r.operatingzone), pc: uniq.slice(0, 2).join(", "), all: uniq,
         homes: r.nocustomeraffected || 0, since: parseTime(r.receiveddate) || parseTime(r.creationdatetime),
         etr: parseTime(r.estimatedrestorationdate), region: "London & South East", src: "UK Power Networks"
       });
@@ -74,15 +77,15 @@
       if (pc && e.pcs.indexOf(pc) < 0) e.pcs.push(pc);
       e.homes = Math.max(e.homes, homes);
     });
-    Object.keys(byRef).forEach(function (k) { var e = byRef[k]; e.pc = e.pcs.slice(0, 2).join(", "); out.push(e); });
+    Object.keys(byRef).forEach(function (k) { var e = byRef[k]; e.pc = e.pcs.slice(0, 2).join(", "); e.all = e.pcs; out.push(e); });
     var ng = nged && nged.result && Array.isArray(nged.result.records) ? nged.result.records : [];
     ng.forEach(function (r) {
-      if (String(r.Planned).toLowerCase() === "true") return;
+      if ((String(r.Planned).toLowerCase() === "true") !== !!planned) return;
       if (/restor|complet|closed|resolved|cancel/i.test(r.Status || "")) return;
       var pcs = String(r.Postcodes || "").split(/[,;]/).map(district).filter(Boolean);
       var uniq = pcs.filter(function (p, i) { return pcs.indexOf(p) === i; });
       out.push({
-        id: r["Incident ID"], place: r.Region || "", pc: uniq.slice(0, 2).join(", "),
+        id: r["Incident ID"], place: r.Region || "", pc: uniq.slice(0, 2).join(", "), all: uniq,
         homes: Math.max(Number(r["Confirmed Off"]) || 0, Number(r["Predicted Off"]) || 0),
         since: parseTime(r["Start Time"]), etr: parseTime(r.ETR),
         region: r.Region || "Midlands, South West & Wales", src: "National Grid"
@@ -109,7 +112,8 @@
     var t = document.getElementById("live-ticker");
     if (t) {
       t.hidden = false;
-      t.querySelector(".lt-count").innerHTML = headlineHtml;
+      var lead = tickerLead(list);
+      t.querySelector(".lt-count").innerHTML = lead ? lead + '<span class="lt-nat">' + headlineHtml + " in total</span>" : headlineHtml;
       var track = t.querySelector(".lt-items");
       var items = list.slice(0, 14).map(function (c) { return '<span class="lt-item">' + itemHtml(c, false) + "</span>"; }).join("");
       track.innerHTML = items + (reduced ? "" : items);
@@ -154,20 +158,166 @@
     }).catch(function () { box.hidden = true; });
   }
 
+  /* ---------- Power cuts near you (postcode check, 4 Dec 2026) ----------
+     Uses only the outward code (the first half of the postcode). It's kept in this browser so the
+     check runs again on the next visit, and only that district is ever matched. */
+  var NETS = {
+    ukpn: { name: "UK Power Networks", map: "https://www.ukpowernetworks.co.uk/power-cut", live: true },
+    nged: { name: "National Grid", map: "https://powercuts.nationalgrid.co.uk/", live: true },
+    npg: { name: "Northern Powergrid", map: "https://www.northernpowergrid.com/power-cuts-map", live: true },
+    ssen: { name: "SSEN", map: "https://powertrack.ssen.co.uk/powertrack", live: false },
+    enwl: { name: "Electricity North West", map: "https://www.enwl.co.uk/livepowercuts", live: false },
+    spen: { name: "SP Energy Networks", map: "https://www.spenergynetworks.co.uk/pages/postcode_lookup.asp", live: false },
+    nie: { name: "NIE Networks", map: "https://powercheck.nienetworks.co.uk/", live: false, phone: "03457 643 643" }
+  };
+  // Network operator by postcode area: the usual one first, then others that cover part of the area.
+  var AREAS = {};
+  [["ukpn", "E EC N NW SE SW W WC BR CR DA EN HA IG RM SM UB WD AL SG LU CM CO SS IP NR CB BN RH TN CT ME"],
+   ["ukpn ssen", "KT TW"], ["ssen ukpn", "GU HP"], ["ukpn nged", "PE"], ["nged ukpn", "MK"],
+   ["ssen", "SO PO BH SP RG SL AB IV KW PH HS ZE DD"], ["ssen nged", "SN OX DT"], ["nged ssen", "BA GL"],
+   ["spen", "G EH ML KA DG KY L CH CW LL"], ["spen ssen", "PA FK"], ["spen npg", "TD"], ["spen nged", "SY"], ["nged spen", "LD"],
+   ["spen enwl", "WA"], ["enwl", "M BL OL WN PR BB FY LA CA"], ["enwl spen nged", "SK"],
+   ["npg", "NE SR DH DL TS YO HG LS BD HD HX WF HU"], ["npg nged", "S DN"],
+   ["nged", "B CV DY WS WV WR HR TF ST DE NG LE LN NN CF NP SA BS TA EX PL TR TQ"], ["nie", "BT"]
+  ].forEach(function (row) { row[1].split(" ").forEach(function (a) { AREAS[a] = row[0].split(" "); }); });
+
+  var PC_KEY = "pcp-postcode";
+  var mem = (function () { try { var s = window.localStorage; s.setItem("__t", "1"); s.removeItem("__t"); return s; } catch (e) { return null; } })();
+  var lastList = null, liveP = null, plannedP = {};
+
+  function outwardOf(v) {
+    var t = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    var m = t.match(/^([A-Z]{1,2}[0-9][A-Z0-9]?)([0-9][A-Z]{2})?$/);
+    if (!m) return null;
+    if (!m[2] && t.length > 4) return null;
+    // "SW1A" style outward codes end in a letter; a 5-7 character code splits before its last three.
+    return m[2] ? t.slice(0, t.length - 3) : m[1];
+  }
+  function areaOf(d) { var m = String(d).match(/^[A-Z]+/); return m ? m[0] : ""; }
+  function plannedFor(key) {
+    if (plannedP[key]) return plannedP[key];
+    var p = key === "ukpn" ? getJSON(UKPN_PLANNED).then(function (d) { return normalise(d, null, null, true); })
+      : key === "npg" ? getJSON(NPG_PLANNED).then(function (d) { return normalise(null, d, null, true); })
+      : key === "nged" ? getJSONP(NGED_PLANNED).then(function (d) { return normalise(null, null, d, true); })
+      : Promise.resolve([]);
+    plannedP[key] = p.catch(function () { delete plannedP[key]; return null; });
+    return plannedP[key];
+  }
+  function cutLine(c, planned) {
+    var bits = [], now = Date.now();
+    if (c.homes > 0) bits.push(c.homes.toLocaleString("en-GB") + (c.homes === 1 ? " home" : " homes"));
+    if (planned) {
+      var day = function (d) {
+        var t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+        return d.toDateString() === new Date().toDateString() ? "today " + t : d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) + " " + t;
+      };
+      var sameDay = c.since && c.etr && c.since.toDateString() === c.etr.toDateString();
+      if (c.since && c.since.getTime() > now) bits.push(day(c.since) + (sameDay && c.etr.getTime() > now ? " to " + c.etr.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : ""));
+      if (c.etr && c.etr.getTime() > now && !(sameDay && c.since.getTime() > now)) bits.push("due back by " + day(c.etr));
+    } else {
+      if (c.since) bits.push("since " + fmtTime(c.since));
+      bits.push(c.etr ? "estimated back " + fmtTime(c.etr) : "no estimate yet");
+    }
+    var where = (c.all || []).slice(0, 3).join(", ") + (c.place ? " " + c.place : "");
+    return "<li><b>" + esc(where.trim() || c.pc || "") + "</b> " + esc(bits.join(" · ")) + ' <span class="pc-src">' + esc(c.src) + "</span></li>";
+  }
+  function inDistrict(list, d) { return (list || []).filter(function (c) { return (c.all || []).indexOf(d) >= 0; }); }
+
+  function pcRender(d) {
+    var out = document.getElementById("pc-out");
+    if (!out) return;
+    var area = areaOf(d), nets = AREAS[area];
+    if (!nets) {
+      out.innerHTML = '<div class="pc-card"><p class="pc-status">We don\'t recognise <b>' + esc(d) + '</b> as a UK postcode area. Check it and try again, or call 105.</p></div>';
+      return;
+    }
+    var main = NETS[nets[0]], others = nets.slice(1).map(function (k) { return NETS[k].name; });
+    var phone = main.phone || "105";
+    var live = nets.filter(function (k) { return NETS[k].live; });
+    var head = '<div class="pc-top"><b class="pc-dist">' + esc(d) + '</b><span class="pc-net">' + esc(main.name) + " area" +
+      (others.length ? '<small>Parts of ' + esc(area) + " are covered by " + esc(others.join(" or ")) + "</small>" : "") +
+      '</span><button type="button" class="pc-change">Change</button></div>';
+    var acts = '<div class="pc-acts"><a class="pc-call" href="tel:' + phone.replace(/\s/g, "") + '">Call ' + esc(phone) + "</a>" +
+      '<a class="pc-map" href="' + esc(main.map) + '" target="_blank" rel="noopener">' + esc(main.name) + "'s live map</a></div>";
+    var note = '<p class="pc-note">Based on your postcode area. Near a boundary? ' + (phone === "105" ? "105 always puts you through to the right network." : "Call NIE Networks on " + esc(phone) + ".") + "</p>";
+    out.innerHTML = '<div class="pc-card">' + head + '<div class="pc-body"><p class="pc-status">Checking&hellip;</p></div>' + acts + note + "</div>";
+    out.querySelector(".pc-change").addEventListener("click", function () {
+      var inp = document.getElementById("pc-in"); if (inp) { inp.value = ""; inp.focus(); }
+      out.innerHTML = "";
+      if (mem) mem.removeItem(PC_KEY);
+      render(lastList || [], new Date(), true);
+    });
+    var body = out.querySelector(".pc-body");
+    if (!main.live && !live.length) {
+      body.innerHTML = '<p class="pc-status">We can\'t show live power cuts for ' + esc(main.name) + ' yet. Their live map has the latest, or call ' + esc(phone) + ".</p>";
+      return;
+    }
+    Promise.all([liveP || load(), Promise.all(live.map(plannedFor))]).then(function (res) {
+      var list = lastList || [];
+      var here = inDistrict(list, d);
+      var near = list.filter(function (c) { return here.indexOf(c) < 0 && (c.all || []).some(function (p) { return areaOf(p) === area; }); });
+      var html = "";
+      if (!lastList) html += '<p class="pc-status">Live data isn\'t available right now. Check the live map or call ' + esc(phone) + ".</p>";
+      else if (here.length) html += '<p class="pc-status bad">' + here.length + " unplanned power cut" + (here.length === 1 ? "" : "s") + " reported in " + esc(d) + ' right now</p><ul class="pc-list">' + here.slice(0, 5).map(function (c) { return cutLine(c, false); }).join("") + "</ul>";
+      else html += '<p class="pc-status ok">No unplanned power cuts reported in ' + esc(d) + " right now.</p>";
+      if (lastList && near.length) html += '<p class="pc-near">' + near.length + " more elsewhere in " + esc(area) + ".</p>";
+      var planned = [], failed = false;
+      (res[1] || []).forEach(function (pl) { if (pl === null) failed = true; else planned = planned.concat(inDistrict(pl, d)); });
+      var now = Date.now();
+      planned = planned.filter(function (c) { return !c.etr || c.etr.getTime() > now; })
+        .sort(function (a, b) { return (a.since ? a.since.getTime() : 0) - (b.since ? b.since.getTime() : 0); });
+      html += '<h3 class="pc-h3">Planned work</h3>';
+      if (planned.length) html += '<ul class="pc-list">' + planned.slice(0, 4).map(function (c) { return cutLine(c, true); }).join("") + "</ul>" + (planned.length > 4 ? '<p class="pc-near">And ' + (planned.length - 4) + " more on the live map.</p>" : "");
+      else if (failed) html += '<p class="pc-near">Planned work isn\'t loading right now. The live map lists it.</p>';
+      else html += '<p class="pc-near">None listed for ' + esc(d) + ". The network writes to homes before planned work.</p>";
+      if (!main.live) html += '<p class="pc-near">This covers ' + esc(live.map(function (k) { return NETS[k].name; }).join(" and ")) + " only. For " + esc(main.name) + ", use their live map.</p>";
+      body.innerHTML = html;
+    });
+  }
+  function pcSetup() {
+    var form = document.getElementById("pc-form"), inp = document.getElementById("pc-in");
+    if (!form || !inp) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var d = outwardOf(inp.value);
+      var out = document.getElementById("pc-out");
+      if (!d) { out.innerHTML = '<div class="pc-card"><p class="pc-status">That doesn\'t look like a postcode. Try something like BS16 1AA, or just BS16.</p></div>'; return; }
+      inp.value = d;
+      if (mem) mem.setItem(PC_KEY, d);
+      pcRender(d);
+      if (lastList) render(lastList, new Date(), true);
+    });
+    var saved = mem && mem.getItem(PC_KEY);
+    if (saved && outwardOf(saved)) { inp.value = saved; pcRender(saved); }
+  }
+  // Ticker: for a saved postcode in an area we have live data for, lead with that district.
+  function tickerLead(list) {
+    var d = mem && mem.getItem(PC_KEY);
+    if (!d || !outwardOf(d)) return "";
+    var nets = AREAS[areaOf(d)];
+    if (!nets || !NETS[nets[0]].live) return "";
+    var n = inDistrict(list, d).length;
+    return '<b class="lt-mine">' + esc(d) + (n ? ": " + n + " power cut" + (n === 1 ? "" : "s") : ": all clear") + '</b><span class="lt-sep"> · </span>';
+  }
+
   function load() {
-    Promise.all([
+    liveP = Promise.all([
       getJSON(UKPN).catch(function () { return null; }),
       getJSON(NPG).catch(function () { return null; }),
       getJSONP(NGED).catch(function () { return null; })
     ]).then(function (res) {
-      if (!res[0] && !res[1] && !res[2]) { fail(); return; }
-      render(normalise(res[0], res[1], res[2]), new Date());
+      if (!res[0] && !res[1] && !res[2]) { fail(); return null; }
+      lastList = normalise(res[0], res[1], res[2]);
+      render(lastList, new Date());
+      return lastList;
     });
+    return liveP;
   }
 
   if (document.getElementById("live-ticker") || document.getElementById("live-panel")) {
     load();
     setInterval(function () { if (!document.hidden) load(); }, REFRESH_MS);
   }
+  pcSetup();
   if (document.getElementById("news-feed")) loadNews();
 })();

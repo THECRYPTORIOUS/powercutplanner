@@ -306,6 +306,8 @@ h2 {
 .basics { margin-top: 18px; padding: 14px; border: 2.5px dashed var(--ink, #17141C); border-radius: 16px; }
 .basics h3 { margin: 0 0 4px; font-size: 1.1rem; }
 .bs-sub { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
+.pp .spec a.drop { display: inline-block; margin-left: 2px; padding: 1px 8px; border-radius: 999px; background: #E3F6EA; color: #17663A; font-weight: 700; font-size: .82rem; text-decoration: none; white-space: nowrap; }
+.pp .spec a.drop:hover { text-decoration: underline; }
 .bs-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .bs-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .bs-list li:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -565,7 +567,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 }
 </style>
 <style>footer.wrap nav { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:12px; }</style>
-<link rel="stylesheet" href="assets/toon.css?v=f9f2bdd3">
+<link rel="stylesheet" href="assets/toon.css?v=93d3c1a5">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://powercutplanner.co.uk/#org","name":"Power Cut Planner","url":"https://powercutplanner.co.uk/","logo":{"@type":"ImageObject","url":"https://powercutplanner.co.uk/icon-512.png","width":512,"height":512},"description":"Power Cut Planner is an independent UK site that helps households work out what backup power they need.","email":"hello.powercutplanner@outlook.com","areaServed":"GB","sameAs":["https://www.tiktok.com/@powercutplanner"]},{"@type":"WebSite","@id":"https://powercutplanner.co.uk/#website","url":"https://powercutplanner.co.uk/","name":"Power Cut Planner","inLanguage":"en-GB","publisher":{"@id":"https://powercutplanner.co.uk/#org"}},{"@type":"WebPage","@id":"https://powercutplanner.co.uk/#page","url":"https://powercutplanner.co.uk/","name":"How Big a Power Station Do I Need? UK Power Cut Calculator","description":"Tick what you'd keep running in a power cut, choose how long, and see how much battery you need and which power stations can actually do it.","isPartOf":{"@id":"https://powercutplanner.co.uk/#website"},"inLanguage":"en-GB","primaryImageOfPage":{"@type":"ImageObject","url":"https://powercutplanner.co.uk/assets/og.png"},"breadcrumb":{"@id":"https://powercutplanner.co.uk/#breadcrumb"},"dateModified":"2026-12-03"},{"@type":"BreadcrumbList","@id":"https://powercutplanner.co.uk/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://powercutplanner.co.uk/"}]},{"@type":"WebApplication","@id":"https://powercutplanner.co.uk/#app","name":"Power station calculator for UK power cuts","url":"https://powercutplanner.co.uk/","description":"Tick what you'd keep running in a power cut, choose how long, and see how much battery you need and which power stations can actually do it.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"inLanguage":"en-GB","publisher":{"@id":"https://powercutplanner.co.uk/#org"},"mainEntityOfPage":{"@id":"https://powercutplanner.co.uk/#page"}}]}</script>
 </head>
 <body>
@@ -714,7 +716,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
         <ul class="bs-list" id="bs-list"></ul>
         <p class="bs-foot"><a href="guides/power-cut-kit-list/">See the full power cut kit list &rarr;</a></p>
       </section>
-      <p class="small" style="margin:12px 0 0">Prices are the lowest we found from the brand or a major UK retailer on 3 December 2026, and say when a model is a pre-order. Prices change often, so check today's price before you buy. <a href="power-stations/">Compare every model by price per kWh →</a></p>
+      <p class="small" style="margin:12px 0 0">Prices are the lowest we found from the brand or a major UK retailer on 3 December 2026, and say when a model is a pre-order. Prices change often, so check today's price before you buy. <a href="power-stations/">Compare every model by price per kWh →</a> <a href="price-drops/">See this week's price drops →</a></p>
     </div>
   </section>
 
@@ -750,6 +752,15 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
 </main>
 
 <div class="wrap"><section class="live-wrap" id="live" aria-labelledby="live-h">
+  <div class="pc-box" id="pc-box">
+    <h2 id="pc-h">Power cuts near you</h2>
+    <form class="pc-form" id="pc-form" autocomplete="on">
+      <label for="pc-in">Your postcode</label>
+      <div class="pc-row"><input id="pc-in" name="postcode" type="text" inputmode="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" placeholder="e.g. BS16 1AA" maxlength="9" required><button type="submit">Check</button></div>
+    </form>
+    <p class="pc-small">We only use the first half of your postcode, and it's saved on this device so you can check again in one tap.</p>
+    <div class="pc-out" id="pc-out" aria-live="polite"></div>
+  </div>
   <div class="lp-box" id="live-panel" hidden>
     <div class="lp-head"><h2 id="live-h"><span class="lt-dot" aria-hidden="true"></span>Live power cuts</h2><span class="lp-updated"></span></div>
     <div class="lp-stats">
@@ -768,11 +779,21 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   </div>
 </section>
 </div>
+<section class="ready-strip" id="ready-strip" aria-labelledby="rs-h">
+<div class="wrap rs-inner">
+  <img class="rs-bulb" src="assets/mascot/mascot-point.svg" alt="" width="70" height="89" loading="lazy">
+  <div class="rs-copy"><h2 id="rs-h">How ready are you for a power cut?</h2>
+  <p id="rs-sub">Tick off the government's emergency kit list in two minutes. It saves on your phone, so you can come back and finish it.</p>
+  <div class="rs-meter" id="rs-meter" hidden><span class="rs-bar"><span id="rs-fill"></span></span><b id="rs-count"></b></div></div>
+  <a class="rs-btn" id="rs-btn" href="power-cut-checklist/">Start the checklist</a>
+</div>
+</section>
 <section class="bestvalue" aria-labelledby="bv-h">
 <div class="wrap">
   <div class="bv-head">
     <div><span class="bv-kicker">Prices checked 3 December 2026</span><h2 id="bv-h">Best value right now</h2></div>
-    <a class="bv-all" href="power-stations/">Compare all 21 by price per kWh &rarr;</a>
+    <div class="bv-links"><a class="bv-all" href="power-stations/">Compare all 21 by price per kWh &rarr;</a>
+    <a class="bv-drops" href="price-drops/">Price drops, checked every Tuesday &rarr;</a></div>
   </div>
   <ul class="bv"><li>
   <span class="bv-size">About 1 kWh</span>
@@ -928,7 +949,9 @@ const PRODUCTS = [
     "rrp": 219,
     "where": "EcoFlow UK store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "bluetti-elite100v2",
@@ -940,7 +963,9 @@ const PRODUCTS = [
     "rrp": 599,
     "where": "Bluetti UK store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-1000v2",
@@ -952,7 +977,9 @@ const PRODUCTS = [
     "rrp": 499,
     "where": "Jackery UK store (pre-order, ships mid-January)",
     "bundle": false,
-    "stock": "pre"
+    "stock": "pre",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "dji-power1000v2",
@@ -964,7 +991,9 @@ const PRODUCTS = [
     "rrp": 529,
     "where": "DJI Store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "ecoflow-delta3plus",
@@ -976,7 +1005,9 @@ const PRODUCTS = [
     "rrp": 699,
     "where": "PriceSpy (lowest listed)",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-1000plus-v2",
@@ -988,7 +1019,9 @@ const PRODUCTS = [
     "rrp": 649,
     "where": "Jackery UK store (pre-order, ships early January)",
     "bundle": false,
-    "stock": "pre"
+    "stock": "pre",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "anker-c1000-gen2",
@@ -1000,7 +1033,9 @@ const PRODUCTS = [
     "rrp": 699,
     "where": "Argos",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-2000v2",
@@ -1012,7 +1047,9 @@ const PRODUCTS = [
     "rrp": 899,
     "where": "Jackery UK store (new edition, pre-order, ships mid-February)",
     "bundle": false,
-    "stock": "pre"
+    "stock": "pre",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "bluetti-elite200v2",
@@ -1024,7 +1061,9 @@ const PRODUCTS = [
     "rrp": 899,
     "where": "Bluetti UK store (out of stock when we checked)",
     "bundle": false,
-    "stock": "out"
+    "stock": "out",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "ecoflow-delta2max",
@@ -1036,7 +1075,9 @@ const PRODUCTS = [
     "rrp": 1199,
     "where": "PriceSpy (lowest listed)",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "dji-power2000",
@@ -1048,7 +1089,9 @@ const PRODUCTS = [
     "rrp": 899,
     "where": "DJI Store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "anker-s2000",
@@ -1060,7 +1103,9 @@ const PRODUCTS = [
     "rrp": 849,
     "where": "Anker UK store (pre-order, ships from 2 January)",
     "bundle": false,
-    "stock": "pre"
+    "stock": "pre",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "ecoflow-delta3max",
@@ -1072,7 +1117,9 @@ const PRODUCTS = [
     "rrp": 1199,
     "where": "EcoFlow UK store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-2000plus-v2",
@@ -1084,7 +1131,9 @@ const PRODUCTS = [
     "rrp": 999,
     "where": "Jackery UK store (pre-order, ships end of January)",
     "bundle": false,
-    "stock": "pre"
+    "stock": "pre",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "anker-c2000-gen2",
@@ -1096,7 +1145,9 @@ const PRODUCTS = [
     "rrp": 1499.99,
     "where": "Anker UK store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-3000-v2",
@@ -1108,7 +1159,9 @@ const PRODUCTS = [
     "rrp": 1599,
     "where": "Jackery UK store (pre-order, ships end of December)",
     "bundle": false,
-    "stock": "pre"
+    "stock": "pre",
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "anker-f3000",
@@ -1120,7 +1173,9 @@ const PRODUCTS = [
     "rrp": 1999,
     "where": "Argos",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-2000plus-v2-bp",
@@ -1132,7 +1187,9 @@ const PRODUCTS = [
     "rrp": 2099,
     "where": "Jackery UK store (bundle)",
     "bundle": true,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "jackery-2000plus-v2-2bp",
@@ -1144,7 +1201,9 @@ const PRODUCTS = [
     "rrp": 2949,
     "where": "Jackery UK store (bundle)",
     "bundle": true,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "ecoflow-deltapro3",
@@ -1156,7 +1215,9 @@ const PRODUCTS = [
     "rrp": 2799,
     "where": "EcoFlow UK store",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   },
   {
     "id": "anker-f3800",
@@ -1168,7 +1229,9 @@ const PRODUCTS = [
     "rrp": 2599,
     "where": "Argos",
     "bundle": false,
-    "stock": null
+    "stock": null,
+    "drop": null,
+    "dropSince": null
   }
 ];
 
@@ -1578,6 +1641,13 @@ function renderProducts(r) {
     li.querySelector(".pname").textContent = p.name;
     li.querySelector(".chip").textContent = chip;
     li.querySelector(".spec").textContent = nf.format(p.wh) + " Wh · " + nf.format(p.w) + " W output · £" + nf.format(p.rrp) + (p.where ? " at " + p.where : "");
+    if (p.drop) {
+      const dr = document.createElement("a");
+      dr.className = "drop";
+      dr.href = "price-drops/";
+      dr.textContent = "Down £" + nf.format(p.drop) + " since " + p.dropSince;
+      li.querySelector(".spec").append(" ", dr);
+    }
     const runtime = li.querySelector(".runtime");
     runtime.innerHTML = r.dailyWh === 0 ? "Tick something to see run time" : "Runs your selection for <b></b>";
     if (r.dailyWh > 0) runtime.querySelector("b").textContent = durationText(p.runtimeH);
@@ -2114,8 +2184,9 @@ function start(saved) {
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
-<script src="assets/live.js?v=bfb43086" defer></script>
-<script src="assets/toon.js?v=f9f2bdd3" defer></script>
+<script src="assets/live.js?v=0e356436" defer></script>
+<script src="assets/toon.js?v=93d3c1a5" defer></script>
+<script src="/assets/extras.js?v=2ee13926" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ab4fe1ac2bb4e9dbfe66a6a02d38278"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
