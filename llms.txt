@@ -21,7 +21,7 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 - [Do plug-in solar panels work in a power cut?](https://powercutplanner.co.uk/guides/do-plug-in-solar-panels-work-in-a-power-cut/): No. A plug-in solar kit switches itself off as soon as the power goes off, even in bright sunshine, and stays off until the grid comes back. To keep things running in a power cut you need a battery that works on its own, such as a portable power station.
 
 ## Compare
-- [Power station league table: price per kWh](https://powercutplanner.co.uk/power-stations/): 20 UK power stations ranked by price per kWh, with weight, output, how long each runs a typical home, and notes on each.
+- [Power station league table: price per kWh](https://powercutplanner.co.uk/power-stations/): 21 UK power stations ranked by price per kWh, with weight, output, how long each runs a typical home, and notes on each.
 - [Plug-in solar kits compared: price and payback](https://powercutplanner.co.uk/plug-in-solar/kits/): 21 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
 
 ## Optional
