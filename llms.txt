@@ -8,6 +8,7 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 - [Power station calculator](https://powercutplanner.co.uk/): Tick what you'd keep running in a power cut, choose how long, and see how much battery you need and which power stations can actually do it.
 - [Food and water stockpile calculator](https://powercutplanner.co.uk/stockpile-calculator/): Work out how much water and food your family needs for a 3-day emergency, based on the UK government's Be Ready advice. Includes pets, babies and an example shopping list.
 - [How much would plug-in solar save you?](https://powercutplanner.co.uk/plug-in-solar/): Work out what a plug-in solar kit would save you in the UK: yearly savings, payback time and which of 21 kits pays back fastest for your home.
+- [Will a home battery keep your power on in a power cut?](https://powercutplanner.co.uk/home-battery-calculator/): Only if it's set up for backup. Most home batteries switch off with the grid, even when they're full. The ones that keep going power a backup socket or a few circuits, and how long they last depends on how full the battery is when the power goes off.
 
 ## Guides
 - [Why is the UK government telling us to prepare for power cuts?](https://powercutplanner.co.uk/guides/why-the-government-says-prepare-for-power-cuts/): On 22 October 2026 the government launched Be Ready, a three-year campaign asking every household to be ready to cope for three days without power, water, phones or internet. It names cyber attacks alongside severe weather as the reasons.
