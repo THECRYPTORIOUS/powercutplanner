@@ -7,7 +7,7 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 ## Calculators
 - [Power station calculator](https://powercutplanner.co.uk/): Tick what you'd keep running in a power cut, choose how long, and see how much battery you need and which power stations can actually do it.
 - [Food and water stockpile calculator](https://powercutplanner.co.uk/stockpile-calculator/): Work out how much water and food your family needs for a 3-day emergency, based on the UK government's Be Ready advice. Includes pets, babies and an example shopping list.
-- [How much would plug-in solar save you?](https://powercutplanner.co.uk/plug-in-solar/): Work out what a plug-in solar kit would save you in the UK: yearly savings, payback time and which of 21 kits pays back fastest for your home.
+- [How much would plug-in solar save you?](https://powercutplanner.co.uk/plug-in-solar/): Work out what a plug-in solar kit would save you in the UK: yearly savings, payback time and which of 20 kits pays back fastest for your home.
 - [Will a home battery keep your power on in a power cut?](https://powercutplanner.co.uk/home-battery-calculator/): Only if it's set up for backup. Most home batteries switch off with the grid, even when they're full. The ones that keep going power a backup socket or a few circuits, and how long they last depends on how full the battery is when the power goes off.
 
 ## Guides
@@ -23,7 +23,7 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 
 ## Compare
 - [Power station league table: price per kWh](https://powercutplanner.co.uk/power-stations/): 22 UK power stations ranked by price per kWh, with weight, output, how long each runs a typical home, and notes on each.
-- [Plug-in solar kits compared: price and payback](https://powercutplanner.co.uk/plug-in-solar/kits/): 21 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
+- [Plug-in solar kits compared: price and payback](https://powercutplanner.co.uk/plug-in-solar/kits/): 20 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
 
 ## Optional
 - [About Power Cut Planner](https://powercutplanner.co.uk/about/): Power Cut Planner is an independent UK site that helps households work out what backup power they need.
