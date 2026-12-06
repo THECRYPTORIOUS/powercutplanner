@@ -402,3 +402,8 @@ th { background: var(--night); color: #fff; font-family: var(--body); font-weigh
 .hb-price s { color: var(--muted); font-weight: 400; }
 .hb-card .amz-link { margin-top: auto; align-self: flex-start; display: inline-block; padding: 8px 14px; }
 .article .hb-cards, .article .hb-flags, .article .hb-cmp { margin-left: 0; padding-left: 0; }
+
+/* "What can a power station run?" table in the size guide (6 Dec 2026) */
+table.fit.runs td:last-child { min-width: 0; }
+table.runs { font-size: .9em; }
+table.runs th, table.runs td { padding-left: 6px; padding-right: 6px; }
