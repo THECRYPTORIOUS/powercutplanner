@@ -52,12 +52,12 @@ h3, .article h3 { font-family: var(--body); font-weight: 700; }
 }
 
 /* ---------- Buttons and pills (everything you can press is yellow with an ink outline) ---------- */
-.btn, .btn-amber, .cta, .lp-cta, .bv-btn, .bf-btn, .kit-amz, .kr-shop, .sc-cta, .so-cta, .st-cta, .sim-buy, .btn-price, .amz-link {
+.btn, .btn-amber, .cta, .lp-cta, .bv-btn, .bf-btn, .kit-amz, .kb-amz, .kr-shop, .sc-cta, .so-cta, .st-cta, .sim-buy, .btn-price, .amz-link {
   font-family: var(--body) !important; font-weight: 700 !important; color: var(--ink) !important; background: var(--glow) !important;
   border: var(--toon) !important; border-radius: 14px !important; box-shadow: var(--drop-sm) !important; text-decoration: none !important;
   transition: transform .12s ease, box-shadow .12s ease !important;
 }
-.btn:hover, .btn-amber:hover, .cta:hover, .lp-cta:hover, .bv-btn:hover, .bf-btn:hover, .kit-amz:hover, .kr-shop:hover, .sc-cta:hover, .so-cta:hover, .st-cta:hover, .sim-buy:hover, .btn-price:hover, .amz-link:hover {
+.btn:hover, .btn-amber:hover, .cta:hover, .lp-cta:hover, .bv-btn:hover, .bf-btn:hover, .kit-amz:hover, .kb-amz:hover, .kr-shop:hover, .sc-cta:hover, .so-cta:hover, .st-cta:hover, .sim-buy:hover, .btn-price:hover, .amz-link:hover {
   transform: translateY(-2px); box-shadow: 0 5px 0 var(--ink) !important; background: #FFE066 !important;
 }
 .btn:active, .btn-amber:active, .cta:active, .bv-btn:active, .kit-amz:active, .sim-buy:active { transform: translateY(3px); box-shadow: 0 0 0 var(--ink) !important; }
@@ -407,3 +407,23 @@ th { background: var(--night); color: #fff; font-family: var(--body); font-weigh
 table.fit.runs td:last-child { min-width: 0; }
 table.runs { font-size: .9em; }
 table.runs th, table.runs td { padding-left: 6px; padding-right: 6px; }
+
+/* Kit boxes and "Our picks" boxes under a guide's short answer (7 Dec 2026) */
+.kit-box, .pick-box { background: var(--surface); border: var(--toon); border-radius: var(--radius); box-shadow: var(--drop); padding: 16px 16px 12px; margin: 22px 0 26px; }
+.kit-box .kb-title, .pick-box .kb-title { font-family: var(--body); font-weight: 700; font-size: 1.08rem; margin: 0 0 10px; }
+.kit-box ul, .pick-box ul { list-style: none; margin: 0; padding: 0; }
+.kit-box li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 2px dashed var(--line); }
+.kit-box li:first-child { border-top: 0; padding-top: 2px; }
+.kit-box li::before, .pick-box li::before { content: none !important; }
+.kb-txt { flex: 1; min-width: 0; }
+.kb-txt b { display: block; font-size: 1rem; }
+.kb-txt span { display: block; font-size: .9rem; color: var(--muted); line-height: 1.4; }
+.kb-amz { flex: none; display: inline-block; padding: 9px 13px; font-size: .9rem; line-height: 1.2; white-space: nowrap; }
+.pick-box ul { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pick-box li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: var(--bg); border: 2px solid var(--ink); border-radius: 14px; margin: 0; }
+.pick-box li b { font-size: 1.05rem; }
+.pick-box .pk-size { font-size: .8rem; font-weight: 700; color: var(--muted); }
+.pick-box .pk-spec { font-size: .9rem; color: var(--muted); }
+.pick-box li span:not(.pk-size):not(.pk-spec) { font-size: .95rem; }
+.pick-box .kb-amz { align-self: flex-start; margin-top: 6px; }
+.kb-foot { font-size: .8rem; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
