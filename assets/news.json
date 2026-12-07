@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-07",
   "items": [
+    {
+      "date": "2026-12-03",
+      "title": "NESO chief executive steps down after summer grid safety concerns",
+      "summary": "Fintan Slye left his post as head of NESO, which runs Britain's electricity grid, on 3 December after energy minister Michael Shanks told MPs the grid's safety buffer may have fallen below the required level during June's heatwave. Kayte O'Neill is interim chief executive, and Ofgem's first findings on the summer events are due in January.",
+      "source": "The Telegraph via Yahoo",
+      "url": "https://www.yahoo.com/news/world/articles/boss-britain-grid-operator-quits-114418439.html"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "NIE Networks launches winter campaign to help homes prepare for storms",
+      "summary": "Northern Ireland's network operator is urging households to keep a working torch and spare batteries, learn how to open electric gates by hand and charge electric cars before severe weather, and asking rural customers to service backup generators. Report a power cut on 03457 643 643; anyone who relies on electricity for medical needs can join its Customer Care Register.",
+      "source": "NIE Networks via NI Chamber",
+      "url": "https://www.nichamber.com/member-news/nie-networks-launches-winter-2026-campaign-to-help-customers-get-storm-ready/"
+    },
     {
       "date": "2026-11-30",
       "title": "Substation fault cuts power to nearly 2,500 in Sheffield city centre",
@@ -21,20 +35,6 @@
       "summary": "NESO issued electricity margin notices on three days running, 24 to 26 November, taking this year's total to 11, more than the previous five years combined. Maintenance has roughly halved a key link between northern and southern Scotland, holding back wind power while cold weather raised demand.",
       "source": "Solar Power Portal",
       "url": "https://www.solarpowerportal.co.uk/solar-planning/great-britain-record-electricity-margin-notices-third-day"
-    },
-    {
-      "date": "2026-11-24",
-      "title": "MP criticises Electricity North West over repeated Cleveleys power cuts",
-      "summary": "An underground cable fault cut power to 278 properties around Victoria and Norcross in Cleveleys on 24 November, the latest in a run of outages there. Local MP Lorraine Beavers called the repeated cuts unacceptable and is pressing the network for answers on compensation and how long the works will last.",
-      "source": "Blackpool Gazette",
-      "url": "https://www.blackpoolgazette.co.uk/news/blackpool-north-fleetwood-mp-lorraine-beavers-electricity-north-west-cleveleys-power-cuts-9371343"
-    },
-    {
-      "date": "2026-11-21",
-      "title": "Cable fault cuts power to Stanmore streets for most of Saturday",
-      "summary": "UK Power Networks said an underground cable fault cut supplies to homes around York Avenue and Weston Drive in Stanmore, Harrow, from just after 4am on 21 November. Thick concrete slowed the repair and pushed the expected fix back to early evening; anyone worried about a vulnerable neighbour can call the network on 0800 316 3105.",
-      "source": "Harrow Online",
-      "url": "https://harrowonline.org/2026/11/21/stanmore-power-cut-leaves-homes-without-electricity-for-over-11-hours/"
     },
     {
       "date": "2026-11-16",
