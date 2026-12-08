@@ -17,6 +17,7 @@
   var NGED_PLANNED = NGED.replace(encodeURIComponent(JSON.stringify({ Planned: "false" })), encodeURIComponent(JSON.stringify({ Planned: "true" })));
   var REFRESH_MS = 3 * 60 * 1000;
   var jsonpN = 0;
+  var showAllCuts = false, shownList = null, shownUpdated = null;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function getJSON(url) {
@@ -127,9 +128,26 @@
       p.querySelector(".lp-homes").textContent = homes > 0 ? homes.toLocaleString("en-GB") : "–";
       p.querySelector(".lp-updated").textContent = "Updated " + updated.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
       var ul = p.querySelector(".lp-list");
-      ul.innerHTML = list.slice(0, 10).map(function (c) {
+      // First 10 by default; "Show all" lists every cut and stays open when the data refreshes.
+      ul.innerHTML = (showAllCuts ? list : list.slice(0, 10)).map(function (c) {
         return '<li><span class="lp-dot" aria-hidden="true"></span><span class="lp-txt">' + itemHtml(c, true) + '</span><span class="lp-src">' + esc(c.src) + "</span></li>";
       }).join("") || "<li><span class=\"lp-txt\">No unplanned power cuts reported in these areas right now.</span></li>";
+      var more = p.querySelector(".lp-more");
+      if (!more) {
+        more = document.createElement("button");
+        more.type = "button";
+        more.className = "lp-more";
+        more.addEventListener("click", function () {
+          showAllCuts = !showAllCuts;
+          if (shownList) render(shownList, shownUpdated);
+          if (!showAllCuts) ul.scrollIntoView({ block: "nearest" });
+        });
+        ul.parentNode.insertBefore(more, ul.nextSibling);
+      }
+      shownList = list; shownUpdated = updated;
+      more.hidden = count <= 10;
+      more.setAttribute("aria-expanded", showAllCuts ? "true" : "false");
+      more.textContent = showAllCuts ? "Show fewer" : "Show all " + count + " power cuts";
     }
   }
 

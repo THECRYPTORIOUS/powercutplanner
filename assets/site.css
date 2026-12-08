@@ -223,6 +223,10 @@ table.fit td:last-child { min-width: 9.5em; }
 .lp-txt { flex: 1; min-width: 0; }
 .lp-dot { width: 7px; height: 7px; border-radius: 50%; background: #FF5A3C; flex: none; }
 .lp-src { font-size: .72rem; color: var(--meter-dim); white-space: nowrap; }
+.lp-more { display: block; width: 100%; margin-top: 8px; padding: 9px 12px; background: #12212C; color: #E9EEF1; border: 1px solid #22394A; border-radius: 8px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.lp-more:hover { border-color: var(--meter-ink); color: var(--meter-ink); }
+.lp-more:focus-visible { outline: 2px solid var(--meter-ink); outline-offset: 2px; }
+.lp-more[hidden] { display: none; }
 @media (max-width: 520px) { .lp-src { display: none; } }
 .lp-note, .lp-attr { font-size: .8rem; color: var(--meter-dim); margin: 10px 0 0; }
 .lp-note a, .lp-attr a { color: #E9EEF1; }

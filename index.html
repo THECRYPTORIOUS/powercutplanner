@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Be ready for 72 hours without power: how big a power station do you need?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://powercutplanner.co.uk/assets/og.png">
-<link rel="stylesheet" href="assets/site.css?v=b98a6c67">
+<link rel="stylesheet" href="assets/site.css?v=2dd0e64d">
 <style>
 /* Layout: mobile = readout, picker, matches stacked; desktop = picker left, sticky readout + matches right. */
 :root {
@@ -303,6 +303,13 @@ h2 {
 .bd-acts { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .bd-acts .btn { display: inline-block; padding: 10px 14px; }
 .bd-none { margin: 0; }
+/* Home oxygen: the backup cylinder advice sits right above the results, and no buy button is offered
+   for a power station that won't last the full time (8 Dec 2026). */
+.med-alert { margin: 10px 0 14px; padding: 12px 14px; border: 2.5px solid var(--bad); border-radius: 14px; background: #FFE9E6; color: #17141C; font-size: .95rem; line-height: 1.45; }
+.med-alert p { margin: 0; }
+.med-alert p + p { margin-top: 6px; }
+.med-alert b { font-weight: 700; }
+.med-alert a { color: inherit; }
 /* Cheap basics */
 .basics { margin-top: 18px; padding: 14px; border: 2.5px dashed var(--ink, #17141C); border-radius: 16px; }
 .basics h3 { margin: 0 0 4px; font-size: 1.1rem; }
@@ -405,6 +412,15 @@ header.top .lede a { color: #FFFFFF; text-decoration-color: var(--meter-ink); }
 .now-link a:hover { border-color: var(--meter-ink); color: var(--meter-ink); }
 .now-link.sol-link { margin-top: 8px; }
 .now-link span { color: var(--meter-ink); }
+.now-link b { font-weight: inherit; }
+.now-link .hl-short { display: none; }
+/* Phones: the first link stays full size; the rest shrink to a row of short chips so the calculator comes up sooner. */
+@media (max-width: 560px) {
+  .now-link.sol-link { display: inline-block; margin: 8px 4px 0 0; font-size: .88rem; }
+  .now-link.sol-link a { padding: 6px 11px; gap: 6px; }
+  .now-link.sol-link .hl-full { display: none; }
+  .now-link.sol-link .hl-short { display: inline; }
+}
 .runbars { margin: 0; background: rgba(255,255,255,.035); border: 1px solid #22323E; border-radius: var(--radius); padding: 18px; }
 .runbars figcaption { font-family: var(--display); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: var(--meter-dim); margin-bottom: 14px; }
 .rb-row + .rb-row { margin-top: 14px; }
@@ -606,11 +622,12 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
       </div>
       <p class="lede">The government's new <a href="https://www.gov.uk/government/news/households-encouraged-to-take-small-simple-steps-to-stay-prepared-in-an-emergency">Be Ready campaign</a> asks every UK household to plan for three days without power, naming cyber attacks alongside severe weather. A typical 1 kWh power station won't get a fridge-freezer, Wi-Fi and lights through even one.</p>
       <p class="now-link"><a href="guides/power-cut-what-to-do/"><span aria-hidden="true">⚡</span> Power cut right now? What to do →</a></p>
-      <p class="now-link sol-link"><a href="guides/power-cut-kit-list/"><span aria-hidden="true">🔦</span> Power cut kit list →</a></p>
-      <p class="now-link sol-link"><a href="guides/why-the-government-says-prepare-for-power-cuts/"><span aria-hidden="true">🏛</span> Why the government says prepare →</a></p>
-      <p class="now-link sol-link"><a href="black-friday-power-station-deals/"><span aria-hidden="true">🏷</span> Best-value power stations this winter →</a></p>
-      <p class="now-link sol-link"><a href="plug-in-solar/"><span aria-hidden="true">☀</span> New: would plug-in solar save you money? →</a></p>
-      <p class="now-link sol-link"><a href="stockpile-calculator/"><span aria-hidden="true">🥫</span> New: how much food and water do you need? →</a></p>
+      <p class="now-link sol-link"><a href="guides/power-cut-kit-list/"><span aria-hidden="true">🔦</span> <b class="hl-full">Power cut kit list →</b><b class="hl-short">Kit list</b></a></p>
+      <p class="now-link sol-link"><a href="guides/why-the-government-says-prepare-for-power-cuts/"><span aria-hidden="true">🏛</span> <b class="hl-full">Why the government says prepare →</b><b class="hl-short">Why prepare?</b></a></p>
+      <p class="now-link sol-link"><a href="black-friday-power-station-deals/"><span aria-hidden="true">🏷</span> <b class="hl-full">Best-value power stations this winter →</b><b class="hl-short">Best value</b></a></p>
+      <p class="now-link sol-link"><a href="plug-in-solar/"><span aria-hidden="true">☀</span> <b class="hl-full">New: would plug-in solar save you money? →</b><b class="hl-short">Plug-in solar</b></a></p>
+      <p class="now-link sol-link"><a href="stockpile-calculator/"><span aria-hidden="true">🥫</span> <b class="hl-full">New: how much food and water do you need? →</b><b class="hl-short">Food and water</b></a></p>
+      <p class="now-link sol-link"><a href="https://www.tiktok.com/@powercutplanner" rel="me noopener" target="_blank"><span aria-hidden="true">🎬</span> <b class="hl-full">Watch us on TikTok →</b><b class="hl-short">TikTok</b></a></p>
     </div>
     <figure class="runbars" aria-label="How long power stations last on a fridge-freezer, Wi-Fi, three lamps and two phones: 1 kWh about 14 hours, 2 kWh about 28 hours, 4 kWh about 56 hours, 6 kWh the full 3 days.">
       <figcaption>Fridge-freezer, Wi-Fi, 3 lamps and 2 phones</figcaption>
@@ -691,6 +708,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
     <div class="panel">
       <h2><span class="step">2</span>Which power stations can do it?</h2>
       <p class="sub" id="matches-sub">Bars show how long each one would run everything you've ticked. The black line is your target.</p>
+      <div class="med-alert" id="med-alert" role="note" hidden></div>
       <div class="legend" aria-hidden="true">
         <span><i style="background:var(--good)"></i>Lasts the full time</span>
         <span><i style="background:var(--lamp)"></i>Runs out early</span>
@@ -802,7 +820,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   <b class="bv-name">Explorer 1000 v2</b>
   <span class="bv-num">£466<small> per kWh</small></span>
   <span class="bv-sub">£499 at Jackery UK store (pre-order, ships mid-January) · 1,070 Wh · 1,500 W</span>
-  <a class="bv-btn" href="https://www.amazon.co.uk/s?k=Jackery+Explorer+1000+v2&tag=powercutplan-21" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a>
+  <a class="bv-btn" href="https://www.amazon.co.uk/dp/B0DB1T34X5?tag=powercutplan-21" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a>
 </li><li>
   <span class="bv-size">About 2 kWh</span>
   <a class="bv-fig" href="power-stations/#anker-s2000"><svg viewBox="0 0 160 130" class="unit bv-unit" aria-hidden="true"><ellipse cx="80" cy="123" rx="58" ry="4" fill="#0D1820" opacity=".12"/><path d="M33.0 45 v-9 a4 4 0 0 1 4 -4 h14 a4 4 0 0 1 4 4 v9 M105.0 45 v-9 a4 4 0 0 1 4 -4 h14 a4 4 0 0 1 4 4 v9" stroke="#506573" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="21.0" y="44" width="118" height="76" rx="10" fill="#2E3D48" stroke="#506573" stroke-width="1.5"/><rect x="27.0" y="51" width="106" height="62" rx="6" fill="#0F1C25"/><rect x="33.0" y="51" width="94" height="2.5" rx="1.2" fill="#F5B641"/><rect x="33.0" y="58" width="44" height="21" rx="3" fill="#060D12"/><text x="55.0" y="73" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F5B641">2<tspan font-size="6.5" fill="#93A6B4"> kWh</tspan></text><rect x="93.0" y="62" width="30" height="11" rx="2" fill="none" stroke="#93A6B4" stroke-width="1.2"/><rect x="123.0" y="65" width="2.5" height="5" rx="1" fill="#93A6B4"/><rect x="95.0" y="64" width="12.8" height="7" rx="1" fill="#5CC98B"/><rect x="33.0" y="94" width="13" height="13" rx="2.5" fill="#506573"/><rect x="38.5" y="96.5" width="2" height="3" fill="#0A141B"/><rect x="35.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="40.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="49.0" y="94" width="13" height="13" rx="2.5" fill="#506573"/><rect x="54.5" y="96.5" width="2" height="3" fill="#0A141B"/><rect x="51.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="56.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="65.0" y="94" width="13" height="13" rx="2.5" fill="#506573"/><rect x="70.5" y="96.5" width="2" height="3" fill="#0A141B"/><rect x="67.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="72.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="115.0" y="95" width="10" height="4" rx="1" fill="#506573"/><rect x="115.0" y="102" width="10" height="4" rx="1" fill="#506573"/></svg></a>
@@ -810,7 +828,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   <b class="bv-name">S2000</b>
   <span class="bv-num">£422<small> per kWh</small></span>
   <span class="bv-sub">£849 at Anker UK store (pre-order, ships from 2 January) · 2,010 Wh · 1,500 W</span>
-  <a class="bv-btn" href="https://www.amazon.co.uk/s?k=Anker+SOLIX+S2000&tag=powercutplan-21" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a>
+  <a class="bv-btn" href="https://www.amazon.co.uk/dp/B0GY4TQ2P8?tag=powercutplan-21" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a>
 </li><li>
   <span class="bv-size">3 kWh and up</span>
   <a class="bv-fig" href="power-stations/#jackery-2000plus-v2-2bp"><svg viewBox="0 0 160 130" class="unit bv-unit" aria-hidden="true"><ellipse cx="80" cy="123" rx="58" ry="4" fill="#0D1820" opacity=".12"/><rect x="21.0" y="82" width="118" height="38" rx="9" fill="#2E3D48" stroke="#506573" stroke-width="1.5"/><rect x="27.0" y="88" width="106" height="26" rx="5" fill="#0F1C25"/><text x="80" y="105" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#93A6B4">+ 4 kWh battery</text><rect x="21.0" y="24" width="118" height="56" rx="10" fill="#2E3D48" stroke="#506573" stroke-width="1.5"/><rect x="27.0" y="31" width="106" height="42" rx="6" fill="#0F1C25"/><rect x="33.0" y="31" width="94" height="2.5" rx="1.2" fill="#E8663D"/><rect x="33.0" y="38" width="44" height="21" rx="3" fill="#060D12"/><text x="55.0" y="53" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F5B641">2+2<tspan font-size="6.5" fill="#93A6B4"> kWh</tspan></text><rect x="93.0" y="42" width="30" height="11" rx="2" fill="none" stroke="#93A6B4" stroke-width="1.2"/><rect x="123.0" y="45" width="2.5" height="5" rx="1" fill="#93A6B4"/><rect x="95.0" y="44" width="13.0" height="7" rx="1" fill="#5CC98B"/><rect x="33.0" y="54" width="13" height="13" rx="2.5" fill="#506573"/><rect x="38.5" y="56.5" width="2" height="3" fill="#0A141B"/><rect x="35.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="40.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="49.0" y="54" width="13" height="13" rx="2.5" fill="#506573"/><rect x="54.5" y="56.5" width="2" height="3" fill="#0A141B"/><rect x="51.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="56.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="65.0" y="54" width="13" height="13" rx="2.5" fill="#506573"/><rect x="70.5" y="56.5" width="2" height="3" fill="#0A141B"/><rect x="67.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="72.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="81.0" y="54" width="13" height="13" rx="2.5" fill="#506573"/><rect x="86.5" y="56.5" width="2" height="3" fill="#0A141B"/><rect x="83.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="88.5" y="61.5" width="3" height="2" fill="#0A141B"/><rect x="115.0" y="55" width="10" height="4" rx="1" fill="#506573"/><rect x="115.0" y="62" width="10" height="4" rx="1" fill="#506573"/><path d="M35.0 24 v-8 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 v8 M105.0 24 v-8 a4 4 0 0 1 4 -4 h12 a4 4 0 0 1 4 4 v8" stroke="#506573" stroke-width="5" fill="none" stroke-linecap="round"/></svg></a>
@@ -908,26 +926,26 @@ const LINKS = {
 
 const AMAZON = {
   "ecoflow-river3plus": "https://www.amazon.co.uk/s?k=EcoFlow+RIVER+3+Plus&tag=powercutplan-21",
-  "bluetti-elite100v2": "https://www.amazon.co.uk/s?k=Bluetti+Elite+100+V2&tag=powercutplan-21",
-  "jackery-1000v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+1000+v2&tag=powercutplan-21",
-  "dji-power1000v2": "https://www.amazon.co.uk/s?k=DJI+Power+1000+V2&tag=powercutplan-21",
+  "bluetti-elite100v2": "https://www.amazon.co.uk/dp/B0F9PKNWS1?tag=powercutplan-21",
+  "jackery-1000v2": "https://www.amazon.co.uk/dp/B0DB1T34X5?tag=powercutplan-21",
+  "dji-power1000v2": "https://www.amazon.co.uk/dp/B0FC6M4HPX?tag=powercutplan-21",
   "ecoflow-delta3plus": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Plus&tag=powercutplan-21",
   "ecoflow-delta3classic": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Classic&tag=powercutplan-21",
   "jackery-1000plus-v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+1000+Plus+v2&tag=powercutplan-21",
-  "anker-c1000-gen2": "https://www.amazon.co.uk/s?k=Anker+SOLIX+C1000+Gen+2&tag=powercutplan-21",
-  "jackery-2000v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+v2&tag=powercutplan-21",
+  "anker-c1000-gen2": "https://www.amazon.co.uk/dp/B0FN7MSY4L?tag=powercutplan-21",
+  "jackery-2000v2": "https://www.amazon.co.uk/dp/B0DSZRZCHT?tag=powercutplan-21",
   "bluetti-elite200v2": "https://www.amazon.co.uk/s?k=Bluetti+Elite+200+V2&tag=powercutplan-21",
   "ecoflow-delta2max": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+2+Max&tag=powercutplan-21",
-  "dji-power2000": "https://www.amazon.co.uk/s?k=DJI+Power+2000&tag=powercutplan-21",
-  "anker-s2000": "https://www.amazon.co.uk/s?k=Anker+SOLIX+S2000&tag=powercutplan-21",
+  "dji-power2000": "https://www.amazon.co.uk/dp/B0F2T4JKLP?tag=powercutplan-21",
+  "anker-s2000": "https://www.amazon.co.uk/dp/B0GY4TQ2P8?tag=powercutplan-21",
   "ecoflow-delta3max": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Max&tag=powercutplan-21",
   "jackery-2000plus-v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+Plus+v2&tag=powercutplan-21",
-  "anker-c2000-gen2": "https://www.amazon.co.uk/s?k=Anker+SOLIX+C2000+Gen+2&tag=powercutplan-21",
-  "jackery-3000-v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+3000+v2&tag=powercutplan-21",
+  "anker-c2000-gen2": "https://www.amazon.co.uk/dp/B0FVFGL38H?tag=powercutplan-21",
+  "jackery-3000-v2": "https://www.amazon.co.uk/dp/B0FCFZFN8Z?tag=powercutplan-21",
   "anker-f3000": "https://www.amazon.co.uk/s?k=Anker+SOLIX+F3000&tag=powercutplan-21",
   "jackery-2000plus-v2-bp": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+Plus+v2&tag=powercutplan-21",
   "jackery-2000plus-v2-2bp": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+Plus+v2&tag=powercutplan-21",
-  "ecoflow-deltapro3": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+Pro+3&tag=powercutplan-21",
+  "ecoflow-deltapro3": "https://www.amazon.co.uk/dp/B0DDKP47PY?tag=powercutplan-21",
   "anker-f3800": "https://www.amazon.co.uk/s?k=Anker+SOLIX+F3800&tag=powercutplan-21"
 };
 
@@ -961,7 +979,7 @@ const PRODUCTS = [
     "name": "Elite 100 V2",
     "wh": 1024,
     "w": 1800,
-    "surge": null,
+    "surge": 3600,
     "rrp": 599,
     "where": "Bluetti UK store",
     "bundle": false,
@@ -975,7 +993,7 @@ const PRODUCTS = [
     "name": "Explorer 1000 v2",
     "wh": 1070,
     "w": 1500,
-    "surge": null,
+    "surge": 3000,
     "rrp": 499,
     "where": "Jackery UK store (pre-order, ships mid-January)",
     "bundle": false,
@@ -1003,7 +1021,7 @@ const PRODUCTS = [
     "name": "DELTA 3 Plus",
     "wh": 1024,
     "w": 1800,
-    "surge": null,
+    "surge": 3600,
     "rrp": 699,
     "where": "PriceSpy (lowest listed)",
     "bundle": false,
@@ -1031,7 +1049,7 @@ const PRODUCTS = [
     "name": "Explorer 1000 Plus v2",
     "wh": 1024,
     "w": 1800,
-    "surge": null,
+    "surge": 3600,
     "rrp": 649,
     "where": "Jackery UK store (pre-order, ships early January)",
     "bundle": false,
@@ -1045,7 +1063,7 @@ const PRODUCTS = [
     "name": "C1000 Gen 2",
     "wh": 1024,
     "w": 2000,
-    "surge": null,
+    "surge": 3000,
     "rrp": 699,
     "where": "Argos",
     "bundle": false,
@@ -1059,7 +1077,7 @@ const PRODUCTS = [
     "name": "Explorer 2000 v2",
     "wh": 2042,
     "w": 2200,
-    "surge": null,
+    "surge": 4400,
     "rrp": 899,
     "where": "Jackery UK store (new edition, pre-order, ships mid-February)",
     "bundle": false,
@@ -1073,7 +1091,7 @@ const PRODUCTS = [
     "name": "Elite 200 V2",
     "wh": 2074,
     "w": 2600,
-    "surge": null,
+    "surge": 3900,
     "rrp": 899,
     "where": "Bluetti UK store (out of stock when we checked)",
     "bundle": false,
@@ -1087,7 +1105,7 @@ const PRODUCTS = [
     "name": "DELTA 2 Max",
     "wh": 2048,
     "w": 2400,
-    "surge": null,
+    "surge": 4800,
     "rrp": 1199,
     "where": "PriceSpy (lowest listed)",
     "bundle": false,
@@ -1129,7 +1147,7 @@ const PRODUCTS = [
     "name": "DELTA 3 Max",
     "wh": 2048,
     "w": 2400,
-    "surge": null,
+    "surge": 4800,
     "rrp": 1199,
     "where": "EcoFlow UK store",
     "bundle": false,
@@ -1157,7 +1175,7 @@ const PRODUCTS = [
     "name": "C2000 Gen 2",
     "wh": 2048,
     "w": 2400,
-    "surge": null,
+    "surge": 3000,
     "rrp": 1499.99,
     "where": "Anker UK store",
     "bundle": false,
@@ -1171,7 +1189,7 @@ const PRODUCTS = [
     "name": "Explorer 3000 v2",
     "wh": 3072,
     "w": 3600,
-    "surge": null,
+    "surge": 7200,
     "rrp": 1599,
     "where": "Jackery UK store (pre-order, ships end of December)",
     "bundle": false,
@@ -1185,7 +1203,7 @@ const PRODUCTS = [
     "name": "F3000",
     "wh": 3072,
     "w": 3600,
-    "surge": null,
+    "surge": 7200,
     "rrp": 1999,
     "where": "Argos",
     "bundle": false,
@@ -1227,7 +1245,7 @@ const PRODUCTS = [
     "name": "DELTA Pro 3",
     "wh": 4096,
     "w": 4000,
-    "surge": null,
+    "surge": 8000,
     "rrp": 2799,
     "where": "EcoFlow UK store",
     "bundle": false,
@@ -1501,6 +1519,7 @@ function update() {
     dTxt.innerHTML = "Draws <b>" + nf.format(r.outputW) + " W</b> · 1 kWh lasts <b>" + (oneKwhH > 240 ? "10+ days" : hoursShort(oneKwhH)) + "</b>";
   }
 
+  renderMedAlert(r);
   renderProducts(r);
   renderNotes(r);
   simRefresh(r);
@@ -1540,6 +1559,12 @@ function renderBudget(r) {
   if (!best) {
     const big = r.burstW ? "Your " + r.burstName + " needs about " + nf.format(r.burstW) + " W on its own." : "Everything you've ticked needs about " + nf.format(r.outputW) + " W at once.";
     card.innerHTML = '<p class="bd-k">Up to ' + escapeHtml(money) + '</p><p class="bd-none">Nothing at this price is powerful enough for everything you\'ve ticked. ' + escapeHtml(big) + ' Untick it, or try a bigger budget.</p>';
+    return;
+  }
+  if (oxygenOn() && !best.lastsOk) {
+    card.innerHTML = '<p class="bd-k">Up to ' + escapeHtml(money) + '</p><p class="bd-none"><b>Nothing up to ' + escapeHtml(money) +
+      ' covers your oxygen concentrator for ' + escapeHtml(dl) + '.</b> The longest-lasting runs everything you\'ve ticked for ' +
+      escapeHtml(durationText(best.runtimeH)) + '. Use your backup cylinder first, and treat a power station as a way to stretch it, not replace it.</p>';
     return;
   }
   let html = '<p class="bd-k">Best up to ' + escapeHtml(money) + '</p>' +
@@ -1616,6 +1641,22 @@ function qsRefresh(r) {
   forEl.textContent = "for " + durationLabel(state.hours);
 }
 
+/* Home oxygen (8 Dec 2026): a concentrator is life-supporting, so the cylinder advice goes right above the
+   results, and we don't offer a buy button for anything that won't last the full time. */
+function oxygenOn() { return !!(state.sel.oxygen && state.sel.oxygen.on); }
+function renderMedAlert(r) {
+  const box = document.getElementById("med-alert");
+  if (!box) return;
+  if (!oxygenOn() || r.dailyWh === 0) { box.hidden = true; box.innerHTML = ""; return; }
+  const dl = durationLabel(state.hours);
+  const head = r.okCount === 0
+    ? "No portable power station here covers your oxygen concentrator for " + escapeHtml(dl) + "."
+    : "On home oxygen? Your backup cylinder comes first.";
+  box.innerHTML = '<p><b>' + head + '</b> Use the backup cylinder your oxygen supplier gave you: know where it is and how to connect it, and call your supplier\'s 24-hour line if the power is off for long. A power station can stretch your cylinder, but it can\'t replace it.</p>' +
+    '<p>Join the free <a href="https://www.thepsr.co.uk/">Priority Services Register</a> too, so your network operator knows to prioritise you.</p>';
+  box.hidden = false;
+}
+
 function renderProducts(r) {
   const ul = document.getElementById("pps");
   ul.innerHTML = "";
@@ -1669,7 +1710,7 @@ function renderProducts(r) {
     if (r.dailyWh > 0) runtime.querySelector("b").textContent = durationText(p.runtimeH);
     li.querySelector(".bar").setAttribute("aria-label", p.name + ": " + durationText(p.runtimeH) + " against a target of " + durationLabel(target));
     const btn = li.querySelector(".btn");
-    const hasAmz = typeof AMAZON !== "undefined" && AMAZON[p.id];
+    const hasAmz = typeof AMAZON !== "undefined" && AMAZON[p.id] && !(oxygenOn() && !p.ok);
     if (hasAmz) {
       btn.href = AMAZON[p.id];
       btn.setAttribute("aria-label", "Check " + p.brand + " " + p.name + " on Amazon");
@@ -1971,7 +2012,7 @@ function simRefresh(r) {
   const buy = document.getElementById("sim-buy");
   buy.hidden = !sim.p;
   if (sim.p) {
-    if (typeof AMAZON !== "undefined" && AMAZON[sim.p.id]) { buy.href = AMAZON[sim.p.id]; buy.rel = "sponsored nofollow noopener"; buy.textContent = "Check it on Amazon"; }
+    if (typeof AMAZON !== "undefined" && AMAZON[sim.p.id] && !(oxygenOn() && !sim.p.ok)) { buy.href = AMAZON[sim.p.id]; buy.rel = "sponsored nofollow noopener"; buy.textContent = "Check it on Amazon"; }
     else buy.hidden = true;
   }
   const sh = shareData();
@@ -2200,7 +2241,7 @@ function start(saved) {
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
-<script src="assets/live.js?v=0e356436" defer></script>
+<script src="assets/live.js?v=c58bfafc" defer></script>
 <script src="assets/toon.js?v=e4529fd9" defer></script>
 <script src="/assets/extras.js?v=2ee13926" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8ab4fe1ac2bb4e9dbfe66a6a02d38278"}'></script><!-- End Cloudflare Web Analytics -->
