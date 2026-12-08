@@ -6,5 +6,12 @@
   <atom:link href="https://powercutplanner.co.uk/price-drops/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Portable power stations that got cheaper at UK brand stores and big retailers. Checked every Tuesday.</description>
   <language>en-gb</language>
+  <item>
+    <title>2 power station price drops: 8 December 2026</title>
+    <link>https://powercutplanner.co.uk/price-drops/</link>
+    <guid isPermaLink="false">pcp-price-drops-8-December-2026</guid>
+    <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+    <description>&lt;p&gt;Prices that fell since our check on 3 December 2026:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;EcoFlow DELTA 3 Classic: £379 at Argos, down £120 from £499&lt;/li&gt;&lt;li&gt;Anker SOLIX C2000 Gen 2: £999 at Anker UK store, down £500.99 from £1,499.99&lt;/li&gt;&lt;/ul&gt;</description>
+  </item>
 </channel>
 </rss>
