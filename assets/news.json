@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-10",
   "items": [
+    {
+      "date": "2026-12-08",
+      "title": "Grid operator issues supply alerts two days running, then cancels them",
+      "summary": "NESO asked generators for extra power for parts of Monday 7 and Tuesday 8 December, its sixth alert in a fortnight. Both of Tuesday's notices were cancelled after gas plants were paid more than 10 times the usual price to run. NESO said the alerts were precautionary, not a warning of power cuts, and that customers need not do anything.",
+      "source": "The Guardian via AOL",
+      "url": "https://www.aol.co.uk/articles/grid-operator-issues-power-supply-075757000.html"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Underground fault cuts power to nearly 3,500 Orpington properties",
+      "summary": "UK Power Networks said a fault on its underground network cut supplies to 3,467 properties in the BR5 and BR6 areas at 7:11pm on 7 December. Engineers rerouted power to most of them that evening; 488 were still off when the outage was reported, with repairs expected by 11pm.",
+      "source": "News Shopper via Yahoo",
+      "url": "https://uk.news.yahoo.com/over-3-000-homes-hit-194157501.html"
+    },
     {
       "date": "2026-12-03",
       "title": "NESO chief executive steps down after summer grid safety concerns",
@@ -28,20 +42,6 @@
       "summary": "UK Power Networks said a fault on its overhead network cut supplies to 1,498 properties around Newmarket, Cheveley and Wickhambrook on the morning of 28 November. Most were switched back remotely within about 20 minutes, and the last 180 were reconnected just after 3pm.",
       "source": "East Anglian Daily Times via Yahoo",
       "url": "https://uk.news.yahoo.com/nearly-1-500-west-suffolk-091249725.html"
-    },
-    {
-      "date": "2026-11-26",
-      "title": "Grid operator's supply warnings reach a record 11 this year",
-      "summary": "NESO issued electricity margin notices on three days running, 24 to 26 November, taking this year's total to 11, more than the previous five years combined. Maintenance has roughly halved a key link between northern and southern Scotland, holding back wind power while cold weather raised demand.",
-      "source": "Solar Power Portal",
-      "url": "https://www.solarpowerportal.co.uk/solar-planning/great-britain-record-electricity-margin-notices-third-day"
-    },
-    {
-      "date": "2026-11-16",
-      "title": "Lords committee warns the UK is badly prepared for emergencies",
-      "summary": "The National Resilience Committee says limited stockpiles leave Britain exposed to cyberattacks and extreme weather, and warned a cyberattack could quickly turn into a power cut. It wants a Cabinet minister just for resilience and welcomed the Be Ready campaign.",
-      "source": "ITV News",
-      "url": "https://www.itv.com/news/2026-11-16/uk-seriously-underprepared-for-emergencies-and-threats-peers-warn"
     }
   ]
 }
