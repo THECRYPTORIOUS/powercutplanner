@@ -272,6 +272,9 @@ h2 {
 .pp .title { flex: 1; min-width: 0; }
 .pp .thumb { flex: 0 0 68px; height: 56px; border-radius: 10px; background: linear-gradient(180deg, #F4F6F8, #E2E8ED); display: grid; place-items: center; overflow: hidden; }
 .pp .thumb svg { width: 66px; height: auto; display: block; }
+.pp .thumb.photo { background: #fff; }
+.pp .thumb.photo a { display: grid; place-items: center; width: 100%; height: 100%; }
+.pp .thumb.photo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .pp .acts { display: inline-flex; align-items: center; gap: 12px; }
 .pp .details { font-size: .88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .pp .amz { font-size: .88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
@@ -826,7 +829,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   <b class="bv-name">DELTA 3 Classic</b>
   <span class="bv-num">£370<small> per kWh</small></span>
   <span class="bv-sub">£379 at Argos · 1,024 Wh · 1,800 W</span>
-  <a class="bv-btn" href="https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Classic&tag=powercutplan-21" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a>
+  <a class="bv-btn" href="https://www.amazon.co.uk/dp/B0GMCHYHQR?tag=powercutplan-21" rel="sponsored nofollow noopener" target="_blank">Check on Amazon</a>
 </li><li>
   <span class="bv-size">About 2 kWh</span>
   <a class="bv-fig" href="power-stations/#anker-s2000"><svg viewBox="0 0 160 130" class="unit bv-unit" aria-hidden="true"><ellipse cx="80" cy="123" rx="58" ry="4" fill="#0D1820" opacity=".12"/><path d="M33.0 45 v-9 a4 4 0 0 1 4 -4 h14 a4 4 0 0 1 4 4 v9 M105.0 45 v-9 a4 4 0 0 1 4 -4 h14 a4 4 0 0 1 4 4 v9" stroke="#506573" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="21.0" y="44" width="118" height="76" rx="10" fill="#2E3D48" stroke="#506573" stroke-width="1.5"/><rect x="27.0" y="51" width="106" height="62" rx="6" fill="#0F1C25"/><rect x="33.0" y="51" width="94" height="2.5" rx="1.2" fill="#F5B641"/><rect x="33.0" y="58" width="44" height="21" rx="3" fill="#060D12"/><text x="55.0" y="73" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" font-weight="600" fill="#F5B641">2<tspan font-size="6.5" fill="#93A6B4"> kWh</tspan></text><rect x="93.0" y="62" width="30" height="11" rx="2" fill="none" stroke="#93A6B4" stroke-width="1.2"/><rect x="123.0" y="65" width="2.5" height="5" rx="1" fill="#93A6B4"/><rect x="95.0" y="64" width="12.8" height="7" rx="1" fill="#5CC98B"/><rect x="33.0" y="94" width="13" height="13" rx="2.5" fill="#506573"/><rect x="38.5" y="96.5" width="2" height="3" fill="#0A141B"/><rect x="35.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="40.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="49.0" y="94" width="13" height="13" rx="2.5" fill="#506573"/><rect x="54.5" y="96.5" width="2" height="3" fill="#0A141B"/><rect x="51.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="56.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="65.0" y="94" width="13" height="13" rx="2.5" fill="#506573"/><rect x="70.5" y="96.5" width="2" height="3" fill="#0A141B"/><rect x="67.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="72.5" y="101.5" width="3" height="2" fill="#0A141B"/><rect x="115.0" y="95" width="10" height="4" rx="1" fill="#506573"/><rect x="115.0" y="102" width="10" height="4" rx="1" fill="#506573"/></svg></a>
@@ -936,19 +939,19 @@ const AMAZON = {
   "jackery-1000v2": "https://www.amazon.co.uk/dp/B0DB1T34X5?tag=powercutplan-21",
   "dji-power1000v2": "https://www.amazon.co.uk/dp/B0FC6M4HPX?tag=powercutplan-21",
   "ecoflow-delta3plus": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Plus&tag=powercutplan-21",
-  "ecoflow-delta3classic": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Classic&tag=powercutplan-21",
-  "jackery-1000plus-v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+1000+Plus+v2&tag=powercutplan-21",
+  "ecoflow-delta3classic": "https://www.amazon.co.uk/dp/B0GMCHYHQR?tag=powercutplan-21",
+  "jackery-1000plus-v2": "https://www.amazon.co.uk/dp/B0HMKZBN1R?tag=powercutplan-21",
   "anker-c1000-gen2": "https://www.amazon.co.uk/dp/B0FN7MSY4L?tag=powercutplan-21",
   "jackery-2000v2": "https://www.amazon.co.uk/dp/B0DSZRZCHT?tag=powercutplan-21",
-  "bluetti-elite200v2": "https://www.amazon.co.uk/s?k=Bluetti+Elite+200+V2&tag=powercutplan-21",
+  "bluetti-elite200v2": "https://www.amazon.co.uk/dp/B0DRFZ8C31?tag=powercutplan-21",
   "ecoflow-delta2max": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+2+Max&tag=powercutplan-21",
   "dji-power2000": "https://www.amazon.co.uk/dp/B0F2T4JKLP?tag=powercutplan-21",
   "anker-s2000": "https://www.amazon.co.uk/dp/B0GY4TQ2P8?tag=powercutplan-21",
-  "ecoflow-delta3max": "https://www.amazon.co.uk/s?k=EcoFlow+DELTA+3+Max&tag=powercutplan-21",
-  "jackery-2000plus-v2": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+Plus+v2&tag=powercutplan-21",
+  "ecoflow-delta3max": "https://www.amazon.co.uk/dp/B0FXDR9YC1?tag=powercutplan-21",
+  "jackery-2000plus-v2": "https://www.amazon.co.uk/dp/B0HMLC6J48?tag=powercutplan-21",
   "anker-c2000-gen2": "https://www.amazon.co.uk/dp/B0FVFGL38H?tag=powercutplan-21",
   "jackery-3000-v2": "https://www.amazon.co.uk/dp/B0FCFZFN8Z?tag=powercutplan-21",
-  "anker-f3000": "https://www.amazon.co.uk/s?k=Anker+SOLIX+F3000&tag=powercutplan-21",
+  "anker-f3000": "https://www.amazon.co.uk/dp/B0FXF7G2M7?tag=powercutplan-21",
   "jackery-2000plus-v2-bp": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+Plus+v2&tag=powercutplan-21",
   "jackery-2000plus-v2-2bp": "https://www.amazon.co.uk/s?k=Jackery+Explorer+2000+Plus+v2&tag=powercutplan-21",
   "ecoflow-deltapro3": "https://www.amazon.co.uk/dp/B0DDKP47PY?tag=powercutplan-21",
@@ -1654,13 +1657,13 @@ function oxygenOn() { return !!(state.sel.oxygen && state.sel.oxygen.on); }
 // Amazon's rules: show the time the price was fetched and its disclaimer, and don't show a price over 24 hours old.
 let AMZ_LIVE = null;
 const AMZ_MAX_AGE_MS = 23 * 3600 * 1000;
-function amzLive(id) {
+function amzItem(id) {
   if (!AMZ_LIVE || !AMZ_LIVE.items || !AMZ_LIVE.fetched) return null;
   const t = Date.parse(AMZ_LIVE.fetched);
   if (!isFinite(t) || Date.now() - t > AMZ_MAX_AGE_MS) return null;
-  const it = AMZ_LIVE.items[id];
-  return it && it.price > 0 ? it : null;
+  return AMZ_LIVE.items[id] || null;
 }
+function amzLive(id) { const it = amzItem(id); return it && it.price > 0 ? it : null; }
 function amzAsOf() {
   const d = new Date(AMZ_LIVE.fetched);
   const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
@@ -1760,7 +1763,18 @@ function renderProducts(r) {
       btn.remove();
     }
     const thumb = li.querySelector(".thumb");
-    if (PICS[p.id]) thumb.innerHTML = PICS[p.id]; else thumb.remove();
+    const photo = hasAmz && amzItem(p.id) && amzItem(p.id).img;
+    if (photo) {
+      // Amazon's own product photo (Creators API): shown only while fresh, and always linking to Amazon.
+      thumb.classList.add("photo");
+      thumb.removeAttribute("aria-hidden");
+      const a = document.createElement("a");
+      a.href = AMAZON[p.id]; a.rel = "sponsored nofollow noopener"; a.target = "_blank";
+      const img = document.createElement("img");
+      img.src = photo; img.loading = "lazy"; img.decoding = "async";
+      img.alt = p.brand + " " + p.name + " on Amazon";
+      a.append(img); thumb.append(a);
+    } else if (PICS[p.id]) thumb.innerHTML = PICS[p.id]; else thumb.remove();
     const det = li.querySelector(".details");
     if (DETAIL_URL) det.href = DETAIL_URL + "#" + p.id; else det.remove();
     const why = li.querySelector(".why");

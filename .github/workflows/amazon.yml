@@ -32,8 +32,8 @@ jobs:
           AMAZON_CREDENTIAL_VERSION. They are never printed or written to a file.
 
           - assets/amazon_asins.json (written by build.py) maps our product ids to Amazon UK ASINs.
-          - assets/amazon.json is what the site reads: the buy box price of each model that is new and in stock,
-            with the time it was fetched. The site shows "Amazon price as of <time>" with Amazon's disclaimer,
+          - assets/amazon.json is what the site reads: Amazon's main product photo for each model, and the buy box
+            price of each model that is new and in stock, with the time it was fetched. The site shows "Amazon price as of <time>" with Amazon's disclaimer,
             and hides the prices once they are more than 23 hours old (Amazon's rules allow 24 hours at most).
           - assets/amazon_status.json says whether the last run worked and, if not, why. It only changes when the
             result changes, so a failing run doesn't make a new commit every few hours.
@@ -61,6 +61,7 @@ jobs:
                       "2.3": "https://creatorsapi.auth.us-west-2.amazoncognito.com/oauth2/token"}
           RESOURCES = [
               "itemInfo.title",
+              "images.primary.medium",
               "offersV2.listings.price",
               "offersV2.listings.availability",
               "offersV2.listings.condition",
@@ -135,6 +136,14 @@ jobs:
                   if not pid:
                       continue
                   seen.add(pid)
+                  rec = {"asin": asin, "price": None, "was": None, "avail": None, "seller": None}
+                  img = g(item, "images", "primary", "medium", "url")
+                  if img and str(img).startswith("https://"):
+                      rec["img"] = img
+                      rec["img_w"] = g(item, "images", "primary", "medium", "width")
+                      rec["img_h"] = g(item, "images", "primary", "medium", "height")
+                  if img:
+                      out[pid] = rec          # a photo even when there's no price we can show
                   lst = pick_listing(item)
                   if not lst:
                       continue
@@ -149,13 +158,13 @@ jobs:
                   if avail not in SHOWABLE:
                       continue
                   was = g(lst, "price", "savingBasis", "money", "amount")
-                  out[pid] = {
-                      "asin": asin,
+                  rec.update({
                       "price": round(float(amount), 2),
                       "was": round(float(was), 2) if was and float(was) > float(amount) else None,
                       "avail": avail or None,
                       "seller": g(lst, "merchantInfo", "name") or None,
-                  }
+                  })
+                  out[pid] = rec
               return out, seen
 
 
@@ -228,8 +237,9 @@ jobs:
               else:
                   save(out_path, {"fetched": now_iso, "marketplace": MARKET, "items": prices})
                   print(f"Wrote {len(prices)} prices")
-              missing = sorted(set(id_to_asin) - set(prices))
-              set_status(status_path, True, f"{len(prices)} of {len(id_to_asin)} models priced", now_iso,
+              priced = {i for i, r in prices.items() if r.get("price")}
+              missing = sorted(set(id_to_asin) - priced)
+              set_status(status_path, True, f"{len(priced)} of {len(id_to_asin)} models priced, {sum(1 for r in prices.values() if r.get('img'))} with photos", now_iso,
                          {"not_priced": missing, "not_found": sorted(set(id_to_asin) - seen), "errors": errors[:5]})
 
 
