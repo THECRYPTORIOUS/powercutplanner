@@ -276,6 +276,11 @@ h2 {
 .pp .details { font-size: .88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .pp .amz { font-size: .88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .pp .details:hover { color: var(--ink); }
+/* Live Amazon price (Creators API), with the "as of" time and Amazon's disclaimer next to it */
+.pp .amz-asof { flex-basis: 100%; margin: 6px 0 0; font-size: .78rem; color: var(--muted); }
+.pp .amz-asof summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; list-style: none; display: inline; }
+.pp .amz-asof summary::-webkit-details-marker { display: none; }
+.pp .amz-asof p { margin: 4px 0 0; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: .88rem;
   padding: 7px 12px; border-radius: 8px; background: var(--ink); color: var(--surface); white-space: nowrap;
@@ -1645,6 +1650,32 @@ function qsRefresh(r) {
 /* Home oxygen (8 Dec 2026): a concentrator is life-supporting, so the cylinder advice goes right above the
    results, and we don't offer a buy button for anything that won't last the full time. */
 function oxygenOn() { return !!(state.sel.oxygen && state.sel.oxygen.on); }
+// Live Amazon UK prices, written every few hours by the "Amazon prices" GitHub Action (assets/amazon.json).
+// Amazon's rules: show the time the price was fetched and its disclaimer, and don't show a price over 24 hours old.
+let AMZ_LIVE = null;
+const AMZ_MAX_AGE_MS = 23 * 3600 * 1000;
+function amzLive(id) {
+  if (!AMZ_LIVE || !AMZ_LIVE.items || !AMZ_LIVE.fetched) return null;
+  const t = Date.parse(AMZ_LIVE.fetched);
+  if (!isFinite(t) || Date.now() - t > AMZ_MAX_AGE_MS) return null;
+  const it = AMZ_LIVE.items[id];
+  return it && it.price > 0 ? it : null;
+}
+function amzAsOf() {
+  const d = new Date(AMZ_LIVE.fetched);
+  const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/London" });
+  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" });
+  return time + " on " + day;
+}
+function amzMoney(v) { return "£" + (Number.isInteger(v) ? nf.format(v) : v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); }
+function loadAmazonPrices() {
+  try {
+    fetch("/assets/amazon.json", { cache: "no-cache" })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.fetched) { AMZ_LIVE = d; if (Object.keys(d.items || {}).length) update(); } })
+      .catch(() => {});
+  } catch (e) {}
+}
 function renderMedAlert(r) {
   const box = document.getElementById("med-alert");
   if (!box) return;
@@ -1715,6 +1746,16 @@ function renderProducts(r) {
     if (hasAmz) {
       btn.href = AMAZON[p.id];
       btn.setAttribute("aria-label", "Check " + p.brand + " " + p.name + " on Amazon");
+      const live = amzLive(p.id);
+      if (live) {
+        btn.textContent = amzMoney(live.price) + " on Amazon";
+        btn.setAttribute("aria-label", p.brand + " " + p.name + ": " + amzMoney(live.price) + " on Amazon");
+        const asof = document.createElement("details");
+        asof.className = "amz-asof";
+        asof.innerHTML = '<summary></summary><p>Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon.co.uk at the time of purchase will apply to the purchase of this product.</p>';
+        asof.querySelector("summary").textContent = "Amazon price as of " + amzAsOf() + " · About this price";
+        li.querySelector(".row3").append(asof);
+      }
     } else {
       btn.remove();
     }
@@ -2235,6 +2276,7 @@ function start(saved) {
   buildLabels();
   setupSim();
   update();
+  loadAmazonPrices();
   setupDock();
   countUp72();
   skyline();
