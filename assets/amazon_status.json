@@ -1,1 +1,5 @@
-{"message": "not run yet", "ok": false}
+{
+ "message": "Amazon said no (HTTP 401: {\"error_description\":\"Client authentication failed\",\"error\":\"invalid_client\"}). For the first 48 hours after the credential was made this is expected.",
+ "ok": false,
+ "since": "2026-12-12T00:25:18Z"
+}
