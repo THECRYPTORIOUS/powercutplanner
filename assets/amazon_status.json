@@ -1,5 +1,5 @@
 {
- "message": "Amazon said no (HTTP 401: {\"error_description\":\"Client authentication failed\",\"error\":\"invalid_client\"}). For the first 48 hours after the credential was made this is expected.",
+ "message": "Amazon rejected the Credential ID or secret (invalid_client). AMAZON_CREDENTIAL_SECRET has a space or quote mark in it. Fix: copy the Credential ID and secret again into the GitHub secrets, or make a new credential",
  "ok": false,
- "since": "2026-12-12T00:25:18Z"
+ "since": "2026-12-13T05:55:48Z"
 }
