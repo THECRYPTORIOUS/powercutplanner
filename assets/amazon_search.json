@@ -1,0 +1,51 @@
+{
+ "anker-f3800": {
+  "keywords": "Anker SOLIX F3800 portable power station 3840Wh",
+  "must": [
+   "f3800"
+  ],
+  "reject": [
+   "panel",
+   "expansion battery",
+   "bp3800",
+   "120v",
+   "bundle",
+   "renewed",
+   "refurbished",
+   "plus",
+   " + "
+  ]
+ },
+ "ecoflow-delta2max": {
+  "keywords": "EcoFlow DELTA 2 Max portable power station 2048Wh",
+  "must": [
+   "delta 2 max"
+  ],
+  "reject": [
+   "panel",
+   "bundle",
+   "renewed",
+   "refurbished",
+   "extra battery",
+   " + "
+  ]
+ },
+ "ecoflow-river3plus": {
+  "keywords": "EcoFlow RIVER 3 Plus portable power station 286Wh",
+  "must": [
+   "river 3 plus"
+  ],
+  "reject": [
+   "panel",
+   "wireless",
+   "bundle",
+   "renewed",
+   "refurbished",
+   "extra battery",
+   "eb300",
+   "eb600",
+   "river 3 max",
+   " + "
+  ]
+ }
+}

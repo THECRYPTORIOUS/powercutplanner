@@ -93,19 +93,23 @@
         var t = Date.parse(d.fetched);
         if (!isFinite(t) || Date.now() - t > 23 * 3600 * 1000) return;
         Array.prototype.forEach.call(amzPics, function (el) {
-          var it = d.items[el.getAttribute("data-amz")], href = el.getAttribute("data-amz-href");
-          if (!it || !it.img || String(it.img).indexOf("https://") !== 0 || !href) return;
-          var svg = el.querySelector("svg"), name = el.getAttribute("data-amz-name");
+          var it = d.items[el.getAttribute("data-amz")], badge = "";
+          var from = el.getAttribute("data-amz-from");          // bundles: the main unit's photo, with a badge
+          if ((!it || !it.img) && from) { it = d.items[from]; badge = el.getAttribute("data-amz-badge") || ""; }
+          if (!it || !it.img || !it.asin || String(it.img).indexOf("https://") !== 0) return;
+          var href = "https://www.amazon.co.uk/dp/" + encodeURIComponent(it.asin) + "?tag=powercutplan-21";   // the listing the photo came from
+          var svg = el.querySelector("svg"), name = el.getAttribute("data-amz-name") || "Product";
           var img = document.createElement("img");
           img.src = it.img; img.loading = "lazy"; img.decoding = "async"; img.className = "amz-photo";
-          img.alt = (name || "Product") + " on Amazon";
+          img.alt = badge ? name.replace(/\s*\+.*$/, "") + " main unit on Amazon (this bundle adds " + badge.replace(/^\+\s*/, "") + ")" : name + " on Amazon";
           var a = el.tagName === "A" ? el : document.createElement("a");
           a.href = href; a.rel = "sponsored nofollow noopener"; a.target = "_blank";
           if (svg) svg.remove();
           if (a !== el) { a.appendChild(img); el.insertBefore(a, el.firstChild); } else { a.insertBefore(img, a.firstChild); }
+          if (badge) { var b = document.createElement("span"); b.className = "amz-badge"; b.textContent = badge; a.appendChild(b); }
           el.classList.add("has-photo");
           var cap = el.querySelector("figcaption");
-          if (cap) cap.textContent = "Photo: Amazon";
+          if (cap) cap.textContent = badge ? "Photo: Amazon (main unit)" : "Photo: Amazon";
         });
       })
       .catch(function () {});

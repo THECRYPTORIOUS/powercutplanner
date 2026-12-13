@@ -544,7 +544,8 @@ table.fit td:last-child { min-width: 9.5em; }
 
 /* Amazon product photos swapped in by extras.js (13 Dec 2026) */
 .has-photo { background: #fff !important; }
-.has-photo a { display: grid; place-items: center; }
+.has-photo a { display: grid; place-items: center; position: relative; }
+.has-photo .amz-badge { position: absolute; right: 6px; bottom: 6px; background: #11183a; color: #fff; font-size: .72rem; font-weight: 700; line-height: 1; padding: 5px 8px; border-radius: 8px; }
 .amz-photo { display: block; width: auto; max-width: 170px; height: 150px; object-fit: contain; }
 .bv-fig .amz-photo { max-width: 180px; height: 150px; }
 .pd-fig .amz-photo { max-width: 140px; height: 120px; }

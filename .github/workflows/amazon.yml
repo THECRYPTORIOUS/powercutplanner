@@ -48,6 +48,7 @@ jobs:
           import json
           import os
           import sys
+          import time
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -55,6 +56,7 @@ jobs:
           MARKET = "www.amazon.co.uk"
           TAG = "powercutplan-21"
           API = "https://creatorsapi.amazon/catalog/v1/getItems"
+          SEARCH_API = "https://creatorsapi.amazon/catalog/v1/searchItems"
           # Credential version -> token endpoint. 3.x uses Login with Amazon (JSON body); 2.x used Cognito (form body).
           TOKEN_V3 = {"3.1": "https://api.amazon.com/auth/o2/token",
                       "3.2": "https://api.amazon.co.uk/auth/o2/token",
@@ -233,6 +235,38 @@ jobs:
               print("Status:", json.dumps(new))
 
 
+          def find_photos(specs, auth, secret, errors):
+              """Photo-only lookups for models with no exact ASIN of our own (13 Dec 2026). SearchItems, then the
+              first result whose title has every `must` phrase and no `reject` phrase. Never priced: the site's
+              button for these stays an Amazon search, and the photo links to the listing it came from."""
+              found = {}
+              for pid, spec in sorted(specs.items()):
+                  time.sleep(1.1)
+                  body = json.dumps({"keywords": spec["keywords"], "itemCount": 10, "marketplace": MARKET, "partnerTag": TAG,
+                                     "resources": ["images.primary.medium", "itemInfo.title"]}).encode()
+                  try:
+                      resp = post(SEARCH_API, body, {"Content-Type": "application/json", "Authorization": auth,
+                                                     "x-marketplace": MARKET}, secret)
+                  except Fail as e:
+                      errors.append(f"search {pid}: {e}"[:160])
+                      continue
+                  for item in g(resp, "searchResult", "items") or []:
+                      title = str(g(item, "itemInfo", "title", "displayValue") or "").lower()
+                      img = g(item, "images", "primary", "medium", "url")
+                      if not (title and img and str(img).startswith("https://")):
+                          continue
+                      if all(m in title for m in spec.get("must", [])) and not any(r in title for r in spec.get("reject", [])):
+                          found[pid] = {"asin": g(item, "asin"), "img": img, "price": None, "photo_only": True,
+                                        "img_w": g(item, "images", "primary", "medium", "width"),
+                                        "img_h": g(item, "images", "primary", "medium", "height"),
+                                        "title": str(g(item, "itemInfo", "title", "displayValue"))[:140]}
+                          print("Photo for", pid, "from", found[pid]["asin"], "-", found[pid]["title"])
+                          break
+                  else:
+                      print("No matching photo for", pid)
+              return found
+
+
           def age_hours(stamp, now):
               try:
                   t = dt.datetime.strptime(stamp or "", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
@@ -268,6 +302,8 @@ jobs:
                   prices, seen, errors = {}, set(), []
                   asins = list(asin_to_id)
                   for i in range(0, len(asins), 10):          # GetItems takes up to 10 ASINs a call
+                      if i:
+                          time.sleep(1.1)                      # keep under Amazon's 1 request a second
                       body = json.dumps({"itemIds": asins[i:i + 10], "itemIdType": "ASIN", "marketplace": MARKET,
                                          "partnerTag": TAG, "resources": RESOURCES}).encode()
                       resp = post(API, body, {"Content-Type": "application/json", "Authorization": auth,
@@ -277,6 +313,10 @@ jobs:
                       seen |= s
                       for e in g(resp, "errors") or []:
                           errors.append(str(g(e, "message") or g(e, "code") or e)[:160])
+                  specs = load(os.path.join(os.path.dirname(asins_path) or ".", "amazon_search.json"), {})
+                  for pid, rec in find_photos(specs, auth, secret, errors).items():
+                      if not (prices.get(pid) or {}).get("img"):
+                          prices[pid] = rec
               except Fail as e:
                   msg = str(e) if "invalid_client" in str(e) else f"Amazon said no ({e}). For the first 48 hours after the credential was made this is expected."
                   set_status(status_path, False, msg, now_iso)
@@ -284,7 +324,7 @@ jobs:
 
               save(out_path, {"fetched": now_iso, "marketplace": MARKET, "items": prices})
               print(f"Wrote {len(prices)} prices")
-              priced = {i for i, r in prices.items() if r.get("price")}
+              priced = {i for i, r in prices.items() if r.get("price") and i in id_to_asin}
               missing = sorted(set(id_to_asin) - priced)
               set_status(status_path, True, f"{len(priced)} of {len(id_to_asin)} models priced, {sum(1 for r in prices.values() if r.get('img'))} with photos", now_iso,
                          {"not_priced": missing, "not_found": sorted(set(id_to_asin) - seen), "errors": errors[:5],
