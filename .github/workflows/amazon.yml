@@ -250,7 +250,10 @@ jobs:
                   except Fail as e:
                       errors.append(f"search {pid}: {e}"[:160])
                       continue
-                  for item in g(resp, "searchResult", "items") or []:
+                  items = g(resp, "searchResult", "items") or []
+                  seen_titles = [str(g(i, "itemInfo", "title", "displayValue") or "?")[:70] for i in items[:6]]
+                  print(f"Search {pid}: {len(items)} results:", " | ".join(seen_titles) or json.dumps(resp)[:300])
+                  for item in items:
                       title = str(g(item, "itemInfo", "title", "displayValue") or "").lower()
                       img = g(item, "images", "primary", "medium", "url")
                       if not (title and img and str(img).startswith("https://")):
@@ -264,6 +267,7 @@ jobs:
                           break
                   else:
                       print("No matching photo for", pid)
+                      errors.append(f"no photo match for {pid}; Amazon returned {len(items)}: " + " | ".join(seen_titles)[:300])
               return found
 
 
@@ -327,7 +331,7 @@ jobs:
               priced = {i for i, r in prices.items() if r.get("price") and i in id_to_asin}
               missing = sorted(set(id_to_asin) - priced)
               set_status(status_path, True, f"{len(priced)} of {len(id_to_asin)} models priced, {sum(1 for r in prices.values() if r.get('img'))} with photos", now_iso,
-                         {"not_priced": missing, "not_found": sorted(set(id_to_asin) - seen), "errors": errors[:5],
+                         {"not_priced": missing, "not_found": sorted(set(id_to_asin) - seen), "errors": errors[:8],
                           "why_not_priced": {k: v for k, v in sorted(getattr(parse_items, "why", {}).items()) if k in missing}})
               for k, v in sorted(getattr(parse_items, "why", {}).items()):
                   print("No price shown for", k, "-", v)
