@@ -1,1 +1,166 @@
-{"fetched": null, "items": {}, "marketplace": "www.amazon.co.uk"}
+{
+ "fetched": "2026-12-13T10:07:27Z",
+ "items": {
+  "anker-c1000-gen2": {
+   "asin": "B0FN7MSY4L",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31mj2VZ++AL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "anker-c2000-gen2": {
+   "asin": "B0FVFGL38H",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/315g8nAhjVL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "anker-f3000": {
+   "asin": "B0FXF7G2M7",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/41xdzBPHtJL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "anker-s2000": {
+   "asin": "B0GY4TQ2P8",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/41z69Le+UAL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "bluetti-elite100v2": {
+   "asin": "B0F9PKNWS1",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31tlKBNYaGL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "bluetti-elite200v2": {
+   "asin": "B0DRFZ8C31",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/41uN0KrLsSL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "dji-power1000v2": {
+   "asin": "B0FC6M4HPX",
+   "avail": "IN_STOCK",
+   "img": "https://m.media-amazon.com/images/I/316cPRwNpZL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": 559.0,
+   "seller": "EnerVolt Hub",
+   "was": 579.0
+  },
+  "dji-power2000": {
+   "asin": "B0F2T4JKLP",
+   "avail": "IN_STOCK",
+   "img": "https://m.media-amazon.com/images/I/31yfD57fhLL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": 959.0,
+   "seller": "SkyPro store",
+   "was": null
+  },
+  "ecoflow-delta3classic": {
+   "asin": "B0GMCHYHQR",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31MXZ2sZCBL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "ecoflow-delta3max": {
+   "asin": "B0FXDR9YC1",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31W+n66eTOL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 128,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "ecoflow-deltapro3": {
+   "asin": "B0DDKP47PY",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31Gj5JZcArL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "jackery-1000plus-v2": {
+   "asin": "B0HMKZBN1R",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/311aPb7deyL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "jackery-1000v2": {
+   "asin": "B0DB1T34X5",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/4152uNg5saL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "jackery-2000plus-v2": {
+   "asin": "B0HMLC6J48",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31XeOrdjG0L._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "jackery-2000v2": {
+   "asin": "B0DSZRZCHT",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/31G9JXwm5zL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  },
+  "jackery-3000-v2": {
+   "asin": "B0FCFZFN8Z",
+   "avail": null,
+   "img": "https://m.media-amazon.com/images/I/41ETI7ua9iL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": null,
+   "seller": null,
+   "was": null
+  }
+ },
+ "marketplace": "www.amazon.co.uk"
+}
