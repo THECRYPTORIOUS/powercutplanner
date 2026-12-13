@@ -19,5 +19,21 @@
   "jackery-3000-v2"
  ],
  "ok": true,
- "since": "2026-12-13T10:07:27Z"
+ "since": "2026-12-13T10:19:09Z",
+ "why_not_priced": {
+  "anker-c1000-gen2": "not in stock: buybox=True amount=599.0 GBP condition=New availability=AVAILABLE_DATE seller=Anker SOLIX",
+  "anker-c2000-gen2": "not in stock: buybox=True amount=999.0 GBP condition=New availability=AVAILABLE_DATE seller=Anker SOLIX",
+  "anker-f3000": "not in stock: buybox=True amount=1999.0 GBP condition=New availability=AVAILABLE_DATE seller=Anker SOLIX",
+  "anker-s2000": "not in stock: buybox=True amount=849.0 GBP condition=New availability=AVAILABLE_DATE seller=Anker SOLIX",
+  "bluetti-elite100v2": "not in stock: buybox=True amount=499.0 GBP condition=New availability=AVAILABLE_DATE seller=BLUETTI UK",
+  "bluetti-elite200v2": "not in stock: buybox=True amount=999.0 GBP condition=New availability=AVAILABLE_DATE seller=BLUETTI UK",
+  "ecoflow-delta3classic": "not in stock: buybox=True amount=499.0 GBP condition=New availability=LEADTIME seller=EcoFlow Germany GmbH",
+  "ecoflow-delta3max": "not in stock: buybox=True amount=1199.0 GBP condition=New availability=LEADTIME seller=EcoFlow Germany GmbH",
+  "ecoflow-deltapro3": "not in stock: buybox=True amount=2799.0 GBP condition=New availability=AVAILABLE_DATE seller=EcoFlow Germany GmbH",
+  "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-1000v2": "not in stock: buybox=True amount=499.0 GBP condition=New availability=AVAILABLE_DATE seller=Jackery UK",
+  "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-2000v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-3000-v2": "not in stock: buybox=True amount=1599.0 GBP condition=New availability=AVAILABLE_DATE seller=Jackery UK"
+ }
 }
