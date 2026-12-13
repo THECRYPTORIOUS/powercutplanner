@@ -49,6 +49,7 @@ jobs:
           import os
           import sys
           import urllib.error
+          import urllib.parse
           import urllib.request
 
           MARKET = "www.amazon.co.uk"
@@ -106,11 +107,37 @@ jobs:
                   raise Fail(f"could not connect: {e.reason}")
 
 
+          def check_credential(cid, secret):
+              """Say what looks wrong with the login details, without ever showing them."""
+              notes = []
+              if not cid.startswith("amzn1.application-oa2-client."):
+                  notes.append("AMAZON_CREDENTIAL_ID doesn't start with amzn1.application-oa2-client. "
+                               "It should be the Credential ID, not the Application id or the tracking tag")
+              for name, val in (("AMAZON_CREDENTIAL_ID", cid), ("AMAZON_CREDENTIAL_SECRET", secret)):
+                  if any(c in val for c in " \t\n\"'"):
+                      notes.append(f"{name} has a space or quote mark in it")
+              return "; ".join(notes)
+
+
           def get_token(cid, secret, version):
               if version in TOKEN_V3:
                   body = json.dumps({"grant_type": "client_credentials", "client_id": cid,
                                      "client_secret": secret, "scope": "creatorsapi::default"}).encode()
-                  data = post(TOKEN_V3[version], body, {"Content-Type": "application/json"}, secret)
+                  try:
+                      data = post(TOKEN_V3[version], body, {"Content-Type": "application/json"}, secret)
+                  except Fail as e:
+                      if "invalid_client" not in str(e):
+                          raise
+                      # Login with Amazon's standard form is form-encoded: try that once before giving up.
+                      form = urllib.parse.urlencode({"grant_type": "client_credentials", "client_id": cid,
+                                                     "client_secret": secret, "scope": "creatorsapi::default"}).encode()
+                      try:
+                          data = post(TOKEN_V3[version], form, {"Content-Type": "application/x-www-form-urlencoded"}, secret)
+                      except Fail:
+                          hint = check_credential(cid, secret)
+                          raise Fail("Amazon rejected the Credential ID or secret (invalid_client). "
+                                     + (hint + ". " if hint else "Both look the right shape, so the secret is probably wrong or the credential was deleted or replaced. ")
+                                     + "Fix: copy the Credential ID and secret again into the GitHub secrets, or make a new credential")
                   return data.get("access_token"), "Bearer " + str(data.get("access_token"))
               if version in TOKEN_V2:
                   basic = base64.b64encode(f"{cid}:{secret}".encode()).decode()
@@ -239,7 +266,8 @@ jobs:
                       for e in g(resp, "errors") or []:
                           errors.append(str(g(e, "message") or g(e, "code") or e)[:160])
               except Fail as e:
-                  set_status(status_path, False, f"Amazon said no ({e}). For the first 48 hours after the credential was made this is expected.", now_iso)
+                  msg = str(e) if "invalid_client" in str(e) else f"Amazon said no ({e}). For the first 48 hours after the credential was made this is expected."
+                  set_status(status_path, False, msg, now_iso)
                   return
 
               save(out_path, {"fetched": now_iso, "marketplace": MARKET, "items": prices})
