@@ -1,6 +1,6 @@
 {
  "errors": [],
- "message": "13 of 16 models priced, 16 with photos",
+ "message": "14 of 17 models priced, 17 with photos",
  "not_found": [],
  "not_priced": [
   "jackery-1000plus-v2",
@@ -8,7 +8,7 @@
   "jackery-2000v2"
  ],
  "ok": true,
- "since": "2026-12-13T10:24:14Z",
+ "since": "2026-12-13T10:57:34Z",
  "why_not_priced": {
   "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",

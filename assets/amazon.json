@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-13T10:24:14Z",
+ "fetched": "2026-12-13T10:57:34Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -108,6 +108,17 @@
    "img_h": 160,
    "img_w": 128,
    "price": 1199.0,
+   "seller": "EcoFlow Germany GmbH",
+   "was": null
+  },
+  "ecoflow-delta3plus": {
+   "asin": "B0DFPW2Y2C",
+   "avail": "AVAILABLE_DATE",
+   "avail_msg": null,
+   "img": "https://m.media-amazon.com/images/I/31geynrhirL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "price": 699.0,
    "seller": "EcoFlow Germany GmbH",
    "was": null
   },
