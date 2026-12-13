@@ -541,3 +541,10 @@ table.fit td:last-child { min-width: 9.5em; }
   .sp-out { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-items: start; padding: 22px; }
   .sp-col-b h3 { margin-top: 2px; }
 }
+
+/* Amazon product photos swapped in by extras.js (13 Dec 2026) */
+.has-photo { background: #fff !important; }
+.has-photo a { display: grid; place-items: center; }
+.amz-photo { display: block; width: auto; max-width: 170px; height: 150px; object-fit: contain; }
+.bv-fig .amz-photo { max-width: 180px; height: 150px; }
+.pd-fig .amz-photo { max-width: 140px; height: 120px; }

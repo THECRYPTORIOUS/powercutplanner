@@ -79,4 +79,35 @@
       document.getElementById("rs-btn").textContent = left ? "Carry on" : "See your checklist";
     }
   }
+
+  /* ---------- Amazon product photos (13 Dec 2026) ----------
+     Pictures marked data-amz="<product id>" (compare page, homepage best value, price drops) swap our
+     illustration for Amazon's own photo from /assets/amazon.json (Creators API). Amazon's rules: only while
+     the data is under 24 hours old (we use 23), and the photo always links to the Amazon listing. */
+  var amzPics = document.querySelectorAll("[data-amz]");
+  if (amzPics.length && window.fetch) {
+    fetch("/assets/amazon.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.fetched || !d.items) return;
+        var t = Date.parse(d.fetched);
+        if (!isFinite(t) || Date.now() - t > 23 * 3600 * 1000) return;
+        Array.prototype.forEach.call(amzPics, function (el) {
+          var it = d.items[el.getAttribute("data-amz")], href = el.getAttribute("data-amz-href");
+          if (!it || !it.img || String(it.img).indexOf("https://") !== 0 || !href) return;
+          var svg = el.querySelector("svg"), name = el.getAttribute("data-amz-name");
+          var img = document.createElement("img");
+          img.src = it.img; img.loading = "lazy"; img.decoding = "async"; img.className = "amz-photo";
+          img.alt = (name || "Product") + " on Amazon";
+          var a = el.tagName === "A" ? el : document.createElement("a");
+          a.href = href; a.rel = "sponsored nofollow noopener"; a.target = "_blank";
+          if (svg) svg.remove();
+          if (a !== el) { a.appendChild(img); el.insertBefore(a, el.firstChild); } else { a.insertBefore(img, a.firstChild); }
+          el.classList.add("has-photo");
+          var cap = el.querySelector("figcaption");
+          if (cap) cap.textContent = "Photo: Amazon";
+        });
+      })
+      .catch(function () {});
+  }
 })();

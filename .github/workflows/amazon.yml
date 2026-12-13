@@ -71,7 +71,9 @@ jobs:
               "offersV2.listings.isBuyBoxWinner",
               "offersV2.listings.merchantInfo",
           ]
-          SHOWABLE = {"IN_STOCK", "IN_STOCK_SCARCE", ""}   # "" = Amazon gave no availability type but did give a price
+          SHOWABLE = {"IN_STOCK", "IN_STOCK_SCARCE", "", "AVAILABLE_DATE", "LEADTIME", "PREORDER"}
+          # "" = Amazon gave no availability type but did give a price. AVAILABLE_DATE / LEADTIME / PREORDER can be ordered now
+          # but dispatch later: shown with Amazon's delivery note (Darren, 13 Dec 2026). OUT_OF_STOCK, UNAVAILABLE, UNKNOWN: no price.
           FETCH_EVERY_HOURS = 11   # twice a day, with room for GitHub running late
           UA = "PowerCutPlanner/1.0 (+https://powercutplanner.co.uk/; Amazon prices)"
 
@@ -199,6 +201,7 @@ jobs:
                       "price": round(float(amount), 2),
                       "was": round(float(was), 2) if was and float(was) > float(amount) else None,
                       "avail": avail or None,
+                      "avail_msg": (str(g(lst, "availability", "message") or "").strip()[:120] or None),
                       "seller": g(lst, "merchantInfo", "name") or None,
                   })
                   out[pid] = rec
