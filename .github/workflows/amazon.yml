@@ -159,6 +159,7 @@ jobs:
           def parse_items(resp, asin_to_id):
               """GetItems response -> {product id: price record} for new, in-stock buy box offers."""
               out, seen = {}, set()
+              parse_items.why = getattr(parse_items, "why", {})
               for item in g(resp, "itemsResult", "items") or []:
                   asin = g(item, "asin") or (item.get("ASIN") if isinstance(item, dict) else None)
                   pid = asin_to_id.get(asin)
@@ -174,17 +175,24 @@ jobs:
                   if img:
                       out[pid] = rec          # a photo even when there's no price we can show
                   lst = pick_listing(item)
+                  why = parse_items.why
                   if not lst:
+                      why[pid] = "no offer from Amazon (offersV2 empty)"
                       continue
                   amount = g(lst, "price", "money", "amount")
                   currency = g(lst, "price", "money", "currency")
-                  if amount is None or (currency and currency != "GBP"):
-                      continue
                   cond = g(lst, "condition", "value") or g(lst, "condition") or "New"
-                  if isinstance(cond, str) and cond.lower() != "new":
-                      continue
                   avail = g(lst, "availability", "type") or ""
+                  desc = (f"buybox={bool(g(lst, 'isBuyBoxWinner'))} amount={amount} {currency} "
+                          f"condition={cond} availability={avail or '-'} seller={g(lst, 'merchantInfo', 'name') or '-'}")
+                  if amount is None or (currency and currency != "GBP"):
+                      why[pid] = "no GBP price: " + desc
+                      continue
+                  if isinstance(cond, str) and cond.lower() != "new":
+                      why[pid] = "not new: " + desc
+                      continue
                   if avail not in SHOWABLE:
+                      why[pid] = "not in stock: " + desc
                       continue
                   was = g(lst, "price", "savingBasis", "money", "amount")
                   rec.update({
@@ -241,7 +249,8 @@ jobs:
                   return
               old = load(out_path, {})
               old_age_h = age_hours(old.get("fetched"), now)
-              if load(status_path, {}).get("ok") and old_age_h < FETCH_EVERY_HOURS:
+              by_hand = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+              if load(status_path, {}).get("ok") and old_age_h < FETCH_EVERY_HOURS and not by_hand:
                   print(f"Last fetch was {old_age_h:.1f} h ago; next one after {FETCH_EVERY_HOURS} h. Nothing to do.")
                   return
               id_to_asin = load(asins_path, {})
@@ -275,7 +284,10 @@ jobs:
               priced = {i for i, r in prices.items() if r.get("price")}
               missing = sorted(set(id_to_asin) - priced)
               set_status(status_path, True, f"{len(priced)} of {len(id_to_asin)} models priced, {sum(1 for r in prices.values() if r.get('img'))} with photos", now_iso,
-                         {"not_priced": missing, "not_found": sorted(set(id_to_asin) - seen), "errors": errors[:5]})
+                         {"not_priced": missing, "not_found": sorted(set(id_to_asin) - seen), "errors": errors[:5],
+                          "why_not_priced": {k: v for k, v in sorted(getattr(parse_items, "why", {}).items()) if k in missing}})
+              for k, v in sorted(getattr(parse_items, "why", {}).items()):
+                  print("No price shown for", k, "-", v)
 
 
           if __name__ == "__main__":
