@@ -549,3 +549,10 @@ table.fit td:last-child { min-width: 9.5em; }
 .amz-photo { display: block; width: auto; max-width: 170px; height: 150px; object-fit: contain; }
 .bv-fig .amz-photo { max-width: 180px; height: 150px; }
 .pd-fig .amz-photo { max-width: 140px; height: 120px; }
+
+/* Cheapest by size on the compare page (14 Dec 2026) */
+.cheapest { margin: 22px 0 8px; padding: 16px 18px; border: 2px solid #11183a; border-radius: 14px; background: #fffdf6; }
+.cheapest h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.cheapest p { margin: 0 0 8px; color: #555; font-size: .92rem; }
+.cheap-list { margin: 0; padding-left: 18px; }
+.cheap-list li { margin: 6px 0; line-height: 1.45; }
