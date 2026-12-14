@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-13T10:59:08Z",
+ "fetched": "2026-12-14T09:41:08Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -132,6 +132,15 @@
    "price": 2799.0,
    "seller": "EcoFlow Germany GmbH",
    "was": null
+  },
+  "ecoflow-river3plus": {
+   "asin": "B0FLWBXSKK",
+   "img": "https://m.media-amazon.com/images/I/31CA+a-MawL._SL160_.jpg",
+   "img_h": 160,
+   "img_w": 160,
+   "photo_only": true,
+   "price": null,
+   "title": "EcoFlow RIVER 3 Plus Portable Power Station"
   },
   "jackery-1000plus-v2": {
    "asin": "B0HMKZBN1R",
