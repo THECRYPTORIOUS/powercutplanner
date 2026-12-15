@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-14T09:41:08Z",
+ "fetched": "2026-12-15T07:04:44Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -9,7 +9,7 @@
    "img_h": 160,
    "img_w": 160,
    "price": 599.0,
-   "seller": "Anker SOLIX",
+   "seller": "Anker SOLIX - EU",
    "was": 699.0
   },
   "anker-c2000-gen2": {
@@ -20,7 +20,7 @@
    "img_h": 160,
    "img_w": 160,
    "price": 999.0,
-   "seller": "Anker SOLIX",
+   "seller": "Anker SOLIX - EU",
    "was": null
   },
   "anker-f3000": {
@@ -31,7 +31,7 @@
    "img_h": 160,
    "img_w": 160,
    "price": 1999.0,
-   "seller": "Anker SOLIX",
+   "seller": "Anker SOLIX - EU",
    "was": null
   },
   "anker-s2000": {
@@ -42,7 +42,7 @@
    "img_h": 160,
    "img_w": 160,
    "price": 849.0,
-   "seller": "Anker SOLIX",
+   "seller": "Anker SOLIX - EU",
    "was": 1099.0
   },
   "bluetti-elite100v2": {
@@ -91,8 +91,8 @@
   },
   "ecoflow-delta3classic": {
    "asin": "B0GMCHYHQR",
-   "avail": "LEADTIME",
-   "avail_msg": "Usually dispatched within 11 to 12 days",
+   "avail": "AVAILABLE_DATE",
+   "avail_msg": null,
    "img": "https://m.media-amazon.com/images/I/31MXZ2sZCBL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -103,7 +103,7 @@
   "ecoflow-delta3max": {
    "asin": "B0FXDR9YC1",
    "avail": "LEADTIME",
-   "avail_msg": "Usually dispatched within 11 to 12 days",
+   "avail_msg": "Usually dispatched within 7 to 8 days",
    "img": "https://m.media-amazon.com/images/I/31W+n66eTOL._SL160_.jpg",
    "img_h": 160,
    "img_w": 128,
