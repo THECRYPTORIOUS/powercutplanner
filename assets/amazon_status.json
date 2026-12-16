@@ -1,9 +1,10 @@
 {
  "errors": [
-  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX F3000, 3600W 3072Wh Power Station with 2x 400W Solar Panel | BLUETTI Elite 400 Portable Power Station,for Home Backup/Outage/RV/Cam | Anker SO",
-  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Plus Portable Power Station, 2048Wh LiFePO\u2084 Bat | EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EF ECOFLOW DELTA 3 Max Plus 2048Wh Power Station with 400W Solar Panel | EF ECOFLOW Portable Power Station RIVER 2 Pro, 768Wh LiFePO4 Battery | | EcoFlow "
+  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | BLUETTI Elite 400 Portable Power Station,for Home Backup/Outage/RV/Cam | Anker SOLIX S2000, 2010Wh 1500W Power Station, 10ms UPS, Home Backup | | Anker SO",
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Plus Portable Power Station, 2048Wh LiFePO\u2084 Bat | EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | EF ECOFL",
+  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFL"
  ],
- "message": "14 of 17 models priced, 18 with photos",
+ "message": "14 of 17 models priced, 17 with photos",
  "not_found": [],
  "not_priced": [
   "jackery-1000plus-v2",
@@ -11,7 +12,7 @@
   "jackery-2000v2"
  ],
  "ok": true,
- "since": "2026-12-15T07:04:44Z",
+ "since": "2026-12-16T02:54:50Z",
  "why_not_priced": {
   "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
