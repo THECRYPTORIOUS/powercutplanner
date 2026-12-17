@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-17",
   "items": [
+    {
+      "date": "2026-12-15",
+      "title": "NESO control room engineers warn of grid forecasting and software problems",
+      "summary": "Senior control room engineers at NESO have told its board and Ofgem that forecasting and control software are not keeping up, and that the grid could become unmanageable by late 2027 without major changes, The Times reported. NESO said the briefing was a draft covering particular combinations of conditions and that work on forecasting and staffing is under way; the energy minister said the government and NESO are confident supply is secure this winter.",
+      "source": "Montel News",
+      "url": "https://www.montelnews.com/news/uk-grid-risks-becoming-unmanageable-by-end-2027-engineers-warn/3528955"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "UK blames Russia for June cyber attack on a power generator",
+      "summary": "Prime Minister Andy Burnham said Russia's FSB security service was almost certainly behind a cyber attack on a relatively small UK power generator in June. Downing Street said the grid carried on working normally, and the FSB unit involved has been sanctioned with travel bans and asset freezes.",
+      "source": "ITV News",
+      "url": "https://www.itv.com/news/2026-12-14/russia-attacked-uk-power-generator-andy-burnham-reveals"
+    },
     {
       "date": "2026-12-10",
       "title": "Government publishes first energy resilience strategy for Britain",
@@ -21,20 +35,6 @@
       "summary": "NESO asked generators for extra power for parts of Monday 7 and Tuesday 8 December, its sixth alert in a fortnight. Both of Tuesday's notices were cancelled after gas plants were paid more than 10 times the usual price to run. NESO said the alerts were precautionary, not a warning of power cuts, and that customers need not do anything.",
       "source": "The Guardian via AOL",
       "url": "https://www.aol.co.uk/articles/grid-operator-issues-power-supply-075757000.html"
-    },
-    {
-      "date": "2026-12-07",
-      "title": "Underground fault cuts power to nearly 3,500 Orpington properties",
-      "summary": "UK Power Networks said a fault on its underground network cut supplies to 3,467 properties in the BR5 and BR6 areas at 7:11pm on 7 December. Engineers rerouted power to most of them that evening; 488 were still off when the outage was reported, with repairs expected by 11pm.",
-      "source": "News Shopper via Yahoo",
-      "url": "https://uk.news.yahoo.com/over-3-000-homes-hit-194157501.html"
-    },
-    {
-      "date": "2026-12-03",
-      "title": "NESO chief executive steps down after summer grid safety concerns",
-      "summary": "Fintan Slye left his post as head of NESO, which runs Britain's electricity grid, on 3 December after energy minister Michael Shanks told MPs the grid's safety buffer may have fallen below the required level during June's heatwave. Kayte O'Neill is interim chief executive, and Ofgem's first findings on the summer events are due in January.",
-      "source": "The Telegraph via Yahoo",
-      "url": "https://www.yahoo.com/news/world/articles/boss-britain-grid-operator-quits-114418439.html"
     },
     {
       "date": "2026-12-03",
