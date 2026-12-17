@@ -1,8 +1,8 @@
 {
  "errors": [
   "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX Solar Generator Solarbank 4 Pro (5kWh), Home Battery Stora | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX C1000 Gen 2 with AC charging cable, 2000W 1024Wh Power Sta | Anker SO",
-  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Plus Portable Power Station, 2048Wh LiFePO\u2084 Bat | EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | EF ECOFL",
-  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFL"
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Plus Portable Power Station, 2048Wh LiFePO\u2084 Bat | EF ECOFLOW DELTA 3 Max Plus 2048Wh Power Station with 400W Solar Panel | EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | EcoFlow ",
+  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFL"
  ],
  "message": "13 of 17 models priced, 17 with photos",
  "not_found": [],
@@ -13,7 +13,7 @@
   "jackery-2000v2"
  ],
  "ok": true,
- "since": "2026-12-16T14:12:41Z",
+ "since": "2026-12-17T02:45:40Z",
  "why_not_priced": {
   "ecoflow-deltapro3": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
