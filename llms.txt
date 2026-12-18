@@ -22,6 +22,10 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 - [Is plug-in solar worth it? What it saves in every part of Great Britain](https://powercutplanner.co.uk/guides/is-plug-in-solar-worth-it/): For most homes with a sunny spot, yes. A single south-facing panel saves about £90 to £110 a year depending on where you live, and a two-panel kit about £140 to £160. At typical kit prices that's a payback of roughly 4 to 5 years. Which way the panels face, shade, and how much power your home uses in the daytime matter far more than where you live.
 - [Do plug-in solar panels work in a power cut?](https://powercutplanner.co.uk/guides/do-plug-in-solar-panels-work-in-a-power-cut/): No. A plug-in solar kit switches itself off as soon as the power goes off, even in bright sunshine, and stays off until the grid comes back. To keep things running in a power cut you need a battery that works on its own, such as a portable power station.
 
+## Checklists
+- [Power cut checklist: how ready are you?](https://powercutplanner.co.uk/power-cut-checklist/): Tick off the government's emergency kit list for a power cut: torch, power bank, radio, water, food, warmth and your plan. Saves on your phone.
+- [Printable power cut checklist: one page for the kitchen drawer](https://powercutplanner.co.uk/power-cut-checklist/print/): A one-page power cut sheet to print and keep in a kitchen drawer: who to call (105, gas, Northern Ireland), what to do when the power goes off, and the government's emergency kit checklist. Free PDF.
+
 ## Compare
 - [Best power stations for home backup, ranked by price per kWh](https://powercutplanner.co.uk/power-stations/): 22 power stations sold in the UK, from EcoFlow, Jackery, Anker, Bluetti and DJI, ranked by price per kWh, plus the cheapest 1 kWh, 2 kWh and 3 kWh models right now.
 - [How much do plug-in solar panels cost? UK kits compared](https://powercutplanner.co.uk/plug-in-solar/kits/): 20 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
