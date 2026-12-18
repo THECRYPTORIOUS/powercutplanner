@@ -1,6 +1,6 @@
-# Power Cut Planner
+# Power Cut Planner (powercutplanner.co.uk)
 
-> Free, independent UK tools and plain-English guides for getting ready for a power cut: how big a portable power station you need, how long one will run a fridge-freezer, what food and water to keep in, and whether plug-in solar is worth it. Figures are worked out from UK sources and every guide shows the date it was last updated.
+> Free, independent UK tools and plain-English guides for getting ready for a power cut: how big a portable power station you need, how long one will run a fridge-freezer, what food and water to keep in, and whether plug-in solar is worth it. Figures are worked out from UK sources and every guide shows the date it was last updated. This is the UK site at powercutplanner.co.uk.
 
 Power Cut Planner earns a small commission from Amazon links (see the affiliate disclosure); it doesn't sell anything itself. In a power cut in England, Scotland or Wales, call 105.
 
@@ -25,11 +25,12 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 ## Checklists
 - [Power cut checklist: how ready are you?](https://powercutplanner.co.uk/power-cut-checklist/): Tick off the government's emergency kit list for a power cut: torch, power bank, radio, water, food, warmth and your plan. Saves on your phone.
 - [Printable power cut checklist: one page for the kitchen drawer](https://powercutplanner.co.uk/power-cut-checklist/print/): A one-page power cut sheet to print and keep in a kitchen drawer: who to call (105, gas, Northern Ireland), what to do when the power goes off, and the government's emergency kit checklist. Free PDF.
+- [Community resilience groups and warm hubs](https://powercutplanner.co.uk/community-resilience/): Practical guidance for UK community resilience groups, parish councils and warm hubs, with a printable A4 poster covering 105, the Priority Services Register, 72-hour readiness and checking on neighbours.
 
 ## Compare
 - [Best power stations for home backup, ranked by price per kWh](https://powercutplanner.co.uk/power-stations/): 22 power stations sold in the UK, from EcoFlow, Jackery, Anker, Bluetti and DJI, ranked by price per kWh, plus the cheapest 1 kWh, 2 kWh and 3 kWh models right now.
 - [How much do plug-in solar panels cost? UK kits compared](https://powercutplanner.co.uk/plug-in-solar/kits/): 20 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
 
 ## Optional
-- [About Power Cut Planner](https://powercutplanner.co.uk/about/): Power Cut Planner is an independent UK site that helps households work out what backup power they need.
+- [About Power Cut Planner](https://powercutplanner.co.uk/about/): Power Cut Planner at powercutplanner.co.uk is an independent UK site that helps households work out what backup power they need.
 - [Affiliate disclosure](https://powercutplanner.co.uk/affiliate-disclosure/): How Power Cut Planner earns money through affiliate links, and what that doesn't change.
