@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-19T11:54:20Z",
+ "fetched": "2026-12-19T23:27:58Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -81,7 +81,7 @@
   "dji-power2000": {
    "asin": "B0F2T4JKLP",
    "avail": "IN_STOCK_SCARCE",
-   "avail_msg": "Only 15 left in stock.",
+   "avail_msg": "Only 13 left in stock.",
    "img": "https://m.media-amazon.com/images/I/31yfD57fhLL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -124,13 +124,12 @@
   },
   "ecoflow-deltapro3": {
    "asin": "B0DDKP47PY",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/31Gj5JZcArL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 2799.0,
-   "seller": "EcoFlow Germany GmbH",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "jackery-1000plus-v2": {
