@@ -1,5 +1,21 @@
 {
- "message": "Amazon said no (HTTP 429: {\"message\":\"Request rate limit exceeded. Learn more: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates\",\"type\":\"ThrottleException\"}). For the first 48 hours after the credential was made this is expected.",
- "ok": false,
- "since": "2026-12-19T05:41:55Z"
+ "errors": [
+  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX F3000, 3600W 3072Wh Power Station with 2x 400W Solar Panel | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX C1000 Gen 2 with AC charging cable, 2000W 1024Wh Power Sta | Anker SO",
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Plus Portable Power Station, 2048Wh LiFePO\u2084 Bat | EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | ECOFLOW DELTA 3 Max Power Station, 2048Wh with 400W Solar Panel | LiFe | EF ECOFL",
+  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | EF ECOFLOW Portable Power Station RIVER 2 MAX, 512Wh LiFeP04 Battery | | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFL"
+ ],
+ "message": "14 of 17 models priced, 17 with photos",
+ "not_found": [],
+ "not_priced": [
+  "jackery-1000plus-v2",
+  "jackery-2000plus-v2",
+  "jackery-2000v2"
+ ],
+ "ok": true,
+ "since": "2026-12-19T11:54:20Z",
+ "why_not_priced": {
+  "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-2000v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-"
+ }
 }
