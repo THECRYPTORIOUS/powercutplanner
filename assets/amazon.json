@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-20T15:13:03Z",
+ "fetched": "2026-12-21T08:46:03Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -47,13 +47,12 @@
   },
   "bluetti-elite100v2": {
    "asin": "B0F9PKNWS1",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/31tlKBNYaGL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 499.0,
-   "seller": "BLUETTI UK",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "bluetti-elite200v2": {
@@ -63,7 +62,7 @@
    "img": "https://m.media-amazon.com/images/I/41uN0KrLsSL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 999.0,
+   "price": 1199.0,
    "seller": "BLUETTI UK",
    "was": 1399.0
   },
@@ -80,8 +79,8 @@
   },
   "dji-power2000": {
    "asin": "B0F2T4JKLP",
-   "avail": "IN_STOCK_SCARCE",
-   "avail_msg": "Only 13 left in stock.",
+   "avail": "LEADTIME",
+   "avail_msg": "Usually dispatched within 3 to 4 days",
    "img": "https://m.media-amazon.com/images/I/31yfD57fhLL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -91,8 +90,8 @@
   },
   "ecoflow-delta3classic": {
    "asin": "B0GMCHYHQR",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": "IN_STOCK",
+   "avail_msg": "In stock",
    "img": "https://m.media-amazon.com/images/I/31MXZ2sZCBL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -102,8 +101,8 @@
   },
   "ecoflow-delta3max": {
    "asin": "B0FXDR9YC1",
-   "avail": "LEADTIME",
-   "avail_msg": "Usually dispatched within 7 to 8 days",
+   "avail": "AVAILABLE_DATE",
+   "avail_msg": null,
    "img": "https://m.media-amazon.com/images/I/31W+n66eTOL._SL160_.jpg",
    "img_h": 160,
    "img_w": 128,

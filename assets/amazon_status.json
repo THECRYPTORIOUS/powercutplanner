@@ -1,19 +1,21 @@
 {
  "errors": [
-  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX F3000, 3600W 3072Wh Power Station with 2x 400W Solar Panel | Anker SOLIX C2000 Gen 2, 2400W 2048Wh Power Station with 200W Solar Pa | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SO",
-  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | ECOFLOW DELTA 3 Max Power Station, 2048Wh with 400W Solar Panel | LiFe | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFL",
-  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | EF ECOFL"
+  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX C2000 Gen 2, 2400W 2048Wh Power Station with 400W Solar Pa | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX C1000 Gen 2 with AC charging cable, 2000W 1024Wh Power Sta | Anker SO",
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | AFERIY Haven3000 2048Wh Expandable Portable Power Station, Max 10240Wh | EF ECOFL",
+  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFLOW Portable Power Station RIVER 2 Pro, 768Wh LiFePO4 Battery | | EF ECOFL"
  ],
- "message": "14 of 17 models priced, 17 with photos",
+ "message": "13 of 17 models priced, 17 with photos",
  "not_found": [],
  "not_priced": [
+  "bluetti-elite100v2",
   "jackery-1000plus-v2",
   "jackery-2000plus-v2",
   "jackery-2000v2"
  ],
  "ok": true,
- "since": "2026-12-20T15:13:03Z",
+ "since": "2026-12-21T08:46:03Z",
  "why_not_priced": {
+  "bluetti-elite100v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-2000v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-"
