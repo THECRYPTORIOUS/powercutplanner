@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "items": [
+    {
+      "date": "2026-12-16",
+      "title": "NESO tells MPs it is confident in supply, without absolute guarantees",
+      "summary": "Kayte O'Neill, acting chief executive of grid operator NESO, told the Commons energy committee that its analysis shows healthy margins and that it has confidence in the security of the system, but that it could never promise there would be no incident that cuts supplies. She said no customers were disconnected during the summer heatwave, and that NESO faces significant long-term challenges.",
+      "source": "Energy Voice",
+      "url": "https://www.energyvoice.com/renewables-energy-transition/608626/neso-chief-blackouts/"
+    },
     {
       "date": "2026-12-15",
       "title": "NESO control room engineers warn of grid forecasting and software problems",
@@ -28,13 +35,6 @@
       "summary": "The annual security of supply report from DESNZ and Ofgem, published on 9 December, forecasts 5.9 GW (9.5%) of spare capacity above typical cold-weather peak demand, with expected supply shortfalls of under 0.1 hours a year against a three-hour standard. It says NESO's alerts asking generators for extra power are routine and do not mean supply is at risk.",
       "source": "DESNZ and Ofgem",
       "url": "https://www.gov.uk/government/publications/statutory-security-of-supply-report-2026"
-    },
-    {
-      "date": "2026-12-08",
-      "title": "Grid operator issues supply alerts two days running, then cancels them",
-      "summary": "NESO asked generators for extra power for parts of Monday 7 and Tuesday 8 December, its sixth alert in a fortnight. Both of Tuesday's notices were cancelled after gas plants were paid more than 10 times the usual price to run. NESO said the alerts were precautionary, not a warning of power cuts, and that customers need not do anything.",
-      "source": "The Guardian via AOL",
-      "url": "https://www.aol.co.uk/articles/grid-operator-issues-power-supply-075757000.html"
     },
     {
       "date": "2026-12-03",
