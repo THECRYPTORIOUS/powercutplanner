@@ -1,5 +1,27 @@
 {
- "message": "Amazon said no (HTTP 429: {\"message\":\"Request rate limit exceeded. Learn more: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates\",\"type\":\"ThrottleException\"}). For the first 48 hours after the credential was made this is expected.",
- "ok": false,
- "since": "2026-12-22T01:19:47Z"
+ "errors": [
+  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX C1000 Gen 2 with AC charging cable, 2000W 1024Wh Power Sta | Anker SOLIX S2000, 2010Wh 1500W Power Station, 10ms UPS, Home Backup | | Anker SO",
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | Anker SOLIX C2000 Gen 2, 2400W 2048Wh Power Station with 400W Solar Pa | EF ECOFL",
+  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFLOW Portable Power Station RIVER 2 Pro, 768Wh LiFePO4 Battery | | Ecoflow "
+ ],
+ "message": "11 of 17 models priced, 17 with photos",
+ "not_found": [],
+ "not_priced": [
+  "bluetti-elite100v2",
+  "ecoflow-delta3plus",
+  "ecoflow-deltapro3",
+  "jackery-1000plus-v2",
+  "jackery-2000plus-v2",
+  "jackery-2000v2"
+ ],
+ "ok": true,
+ "since": "2026-12-22T07:55:26Z",
+ "why_not_priced": {
+  "bluetti-elite100v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "ecoflow-delta3plus": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "ecoflow-deltapro3": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-2000v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-"
+ }
 }

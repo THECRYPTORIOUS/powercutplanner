@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-21T08:46:03Z",
+ "fetched": "2026-12-22T07:55:26Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -90,8 +90,8 @@
   },
   "ecoflow-delta3classic": {
    "asin": "B0GMCHYHQR",
-   "avail": "IN_STOCK",
-   "avail_msg": "In stock",
+   "avail": "AVAILABLE_DATE",
+   "avail_msg": null,
    "img": "https://m.media-amazon.com/images/I/31MXZ2sZCBL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -112,24 +112,22 @@
   },
   "ecoflow-delta3plus": {
    "asin": "B0DFPW2Y2C",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/31geynrhirL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 699.0,
-   "seller": "EcoFlow Germany GmbH",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "ecoflow-deltapro3": {
    "asin": "B0DDKP47PY",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/31Gj5JZcArL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 2799.0,
-   "seller": "EcoFlow Germany GmbH",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "jackery-1000plus-v2": {
