@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-22T07:55:26Z",
+ "fetched": "2026-12-22T21:24:42Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -16,7 +16,7 @@
    "asin": "B0FVFGL38H",
    "avail": "AVAILABLE_DATE",
    "avail_msg": null,
-   "img": "https://m.media-amazon.com/images/I/315g8nAhjVL._SL160_.jpg",
+   "img": "https://m.media-amazon.com/images/I/41vN7PTaIhL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
    "price": 999.0,
@@ -68,8 +68,8 @@
   },
   "dji-power1000v2": {
    "asin": "B0FC6M4HPX",
-   "avail": "IN_STOCK",
-   "avail_msg": "In stock",
+   "avail": "IN_STOCK_SCARCE",
+   "avail_msg": "Only 15 left in stock.",
    "img": "https://m.media-amazon.com/images/I/316cPRwNpZL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
