@@ -48,8 +48,12 @@ a:hover { text-decoration-thickness: 2px; }
 .site-head { border-bottom: 1px solid var(--line); background: var(--surface); }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; flex-wrap: wrap; }
 .logo {
-  display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+  display: inline-flex; align-items: flex-start; flex-direction: column; gap: 0; text-decoration: none;
   font-family: var(--display); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 1.05rem;
+}
+.logo-domain {
+  display: block; margin-top: 1px; font-family: var(--body); font-weight: 600;
+  font-size: .72rem; letter-spacing: .02em; text-transform: none; color: var(--muted); line-height: 1.1;
 }
 .logo svg { width: 18px; height: 18px; color: var(--lamp); }
 .site-nav { display: flex; gap: 16px; flex-wrap: wrap; }
