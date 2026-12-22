@@ -35,11 +35,5 @@ jobs:
             echo "Waiting for GitHub Pages to publish ($i)"; sleep 30
           done
           BODY=$(printf '{"host":"%s","key":"%s","keyLocation":"%s/%s.txt","urlList":%s}' "${SITE#https://}" "$KEY" "$SITE" "$KEY" "$URLS")
-          HTTP_CODE=$(curl -sS -o /tmp/indexnow.out -w "%{http_code}" -X POST "https://api.indexnow.org/indexnow" \
-            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY")
-          echo "IndexNow HTTP ${HTTP_CODE}"
-          if [ -s /tmp/indexnow.out ]; then cat /tmp/indexnow.out; echo; fi
-          if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "202" ]; then
-            echo "IndexNow ping failed with HTTP ${HTTP_CODE}"
-            exit 1
-          fi
+          curl -sS -o /dev/null -w 'IndexNow HTTP %{http_code}\n' -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
