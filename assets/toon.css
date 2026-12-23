@@ -436,9 +436,9 @@ table.runs th, table.runs td { padding-left: 6px; padding-right: 6px; }
 .pick-box .kb-amz { align-self: flex-start; margin-top: 6px; }
 .kb-foot { font-size: .8rem; color: var(--muted); margin: 10px 0 0; line-height: 1.45; }
 
-/* Anker store: a second, white buy button next to Amazon (23 Dec 2026) */
-.btn-store { background: #fff !important; }
-.btn-store:hover { background: var(--glow) !important; }
-.bv-btn.btn-store { margin-top: 8px; }
-.pd-card .btn-store { margin-left: 8px; }
-.kb-amz.btn-store { margin-left: 8px; }
+/* Anker models: "Check at Anker" first in the main style, Amazon second in white (23 Dec 2026) */
+.btn-second { background: #fff !important; }
+.btn-second:hover { background: var(--glow) !important; }
+.bv-btn.btn-second { margin-top: 8px; }
+.pd-card .btn-second { margin-left: 8px; }
+.kb-amz.btn-second { margin-left: 8px; }
