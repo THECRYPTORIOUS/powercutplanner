@@ -15,9 +15,6 @@ h1, h2, h3, .cmp-h1, .article h1, .article h2 { font-family: var(--display) !imp
 h1, .cmp-h1, .article h1 { font-size: clamp(1.75rem, 5.2vw, 2.4rem) !important; line-height: 1.15 !important; }
 .page-bulb { display: none !important; }
 .site-head { border-bottom: 1px solid var(--line) !important; }
-.logo img { display: none !important; }
-.wm { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.18rem; color: #0F1A44; }
-.logo-domain { margin-left: 30px; }
 .site-nav a { font-weight: 400 !important; }
 .site-nav a[aria-current="page"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; font-weight: 700 !important;
   text-decoration: underline !important; text-decoration-color: #FFC21A !important; text-decoration-thickness: 3px !important; text-underline-offset: 7px; }
@@ -36,7 +33,6 @@ h1, .cmp-h1, .article h1 { font-size: clamp(1.75rem, 5.2vw, 2.4rem) !important; 
   border: 1px solid #D4A800 !important; border-radius: 8px !important; box-shadow: none !important; }
 .btn-second { background: #fff !important; border-color: #C5CAD3 !important; }
 .chip, .flt, .filters button, button { box-shadow: none !important; }
-.wm { text-transform: none !important; letter-spacing: 0 !important; }
 .answer .label, .bv-size, .pc-brand, .bv-brand { text-transform: none !important; letter-spacing: 0 !important; font-size: .9rem !important; }
 .pk-size, .kicker, .lt-label, .label, .bv-size { text-transform: none !important; letter-spacing: 0 !important; }
 
