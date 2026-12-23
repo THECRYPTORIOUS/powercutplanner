@@ -1,0 +1,72 @@
+/* Plain theme (23 Dec 2026): public-information style, loaded after toon.css when THEME = "plain" in build.py.
+   Navy and yellow stay as accents (yellow only on buy buttons); no cartoon fonts, outlines or mascot on pages.
+   To go back to the cartoon look: set THEME = "toon" in build.py and deploy. */
+@font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/public-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #FFFFFF; --surface: #FFFFFF; --ink: #16181D; --muted: #575D68; --line: #E1E4EA; --track: #EEF0F4;
+  --display: "Public Sans", system-ui, sans-serif; --body: "Public Sans", system-ui, sans-serif;
+  --toon: 1px solid #E1E4EA; --drop: none; --drop-sm: none; --radius: 10px;
+}
+body { background: #fff !important; letter-spacing: 0 !important; }
+b, strong { font-weight: 700 !important; }
+a { text-decoration-color: rgba(15,26,68,.35) !important; text-decoration-thickness: 1px !important; text-underline-offset: 2px; }
+h1, h2, h3, .cmp-h1, .article h1, .article h2 { font-family: var(--display) !important; font-weight: 700 !important; letter-spacing: -.01em !important; text-transform: none !important; color: #0F1A44 !important; }
+h1, .cmp-h1, .article h1 { font-size: clamp(1.75rem, 5.2vw, 2.4rem) !important; line-height: 1.15 !important; }
+.page-bulb { display: none !important; }
+.site-head { border-bottom: 1px solid var(--line) !important; }
+.logo img { display: none !important; }
+.wm { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.18rem; color: #0F1A44; }
+.logo-domain { margin-left: 30px; }
+.site-nav a { font-weight: 400 !important; }
+.site-nav a[aria-current="page"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; font-weight: 700 !important;
+  text-decoration: underline !important; text-decoration-color: #FFC21A !important; text-decoration-thickness: 3px !important; text-underline-offset: 7px; }
+.answer, .picks li, .lp-box, .sol-out, .bf-pick, .sp-out {
+  background: #F3F5FA !important; color: var(--ink) !important; border: 0 !important; border-left: 4px solid #0F1A44 !important; border-radius: 6px !important; box-shadow: none !important; }
+.answer *, .picks li * { color: var(--ink) !important; }
+.answer .label { color: #0F1A44 !important; letter-spacing: .06em !important; }
+.bv li { background: #fff !important; border: 1px solid var(--line) !important; box-shadow: none !important; border-radius: 10px !important; }
+.bv li * { color: var(--ink) !important; }
+.bv li .bv-num { color: #0F1A44 !important; }
+.bv-size, .bv-brand { color: var(--muted) !important; }
+.pcard, .skc, .kr, .kit-item, .cards li, .gf-box, .callout, .sp-in, .sol-in, .cheapest, .pick-box, table {
+  border: 1px solid var(--line) !important; box-shadow: none !important; border-radius: 10px !important; }
+.btn, .btn-amber, .cta, .lp-cta, .bv-btn, .bf-btn, .kit-amz, .kb-amz, .kr-shop, .sc-cta, .so-cta, .st-cta, .sim-buy, .btn-price, .amz-link {
+  font-family: var(--body) !important; font-weight: 700 !important; background: #FFD23F !important; color: #16181D !important;
+  border: 1px solid #D4A800 !important; border-radius: 8px !important; box-shadow: none !important; }
+.btn-second { background: #fff !important; border-color: #C5CAD3 !important; }
+.chip, .flt, .filters button, button { box-shadow: none !important; }
+.wm { text-transform: none !important; letter-spacing: 0 !important; }
+.answer .label, .bv-size, .pc-brand, .bv-brand { text-transform: none !important; letter-spacing: 0 !important; font-size: .9rem !important; }
+.pk-size, .kicker, .lt-label, .label, .bv-size { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* Homepage: keep the navy hero and the calculator, drop the cartoon touches. */
+.hero-bulb, .hero-say, .skyline { display: none !important; }
+.kicker { font-family: var(--body) !important; font-weight: 700 !important; font-size: 1.05rem !important; color: #C9D3EE !important; }
+.big72, .big72 b, .big72 span { font-family: var(--display) !important; text-shadow: none !important; animation: none !important; color: #FFD23F !important; }
+.big72 { font-size: clamp(4rem, 16vw, 7rem) !important; }
+.big72 span { color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; }
+header.top h1, .hero h1 { color: #fff !important; }
+.now-link a span[aria-hidden="true"] { display: none !important; }
+.qs-t { box-shadow: none !important; border: 1px solid #D4A800 !important; border-radius: 10px !important; }
+.qs-t[aria-pressed="false"] { background: transparent !important; color: #fff !important; border-color: #3A4A86 !important; }
+.now-link a { border: 1px solid #3A4A86 !important; box-shadow: none !important; border-radius: 10px !important; }
+.meter, .rb, .runbars { box-shadow: none !important; }
+
+/* Homepage hero: plain navy, no stars or moon, no text outlines. */
+header.top { background-image: linear-gradient(180deg, #0B1336 0%, #15215A 100%) !important; border-bottom: 0 !important; }
+header.top h1 { text-shadow: none !important; }
+.alert-tag { border: 0 !important; box-shadow: none !important; letter-spacing: .02em !important; text-transform: none !important; }
+.alert-tag .pulse { display: none !important; }
+/* Calculator and checklist cards: thin grey edges instead of thick black outlines. */
+.tile, .ck-item, .ck-score, .pc-card, .pd-card, .hb-card, .hb-calc, .hb-res, .panel, .pp, .timeline li, .dock, .pick-box li, .kit-box, .ready-strip {
+  border: 1px solid var(--line) !important; box-shadow: none !important; border-radius: 10px !important; }
+.tile.on { background: #FFF7D6 !important; border-color: #E0B400 !important; box-shadow: none !important; }
+.tile.on .ic { filter: none !important; }
+.tile .tick, .ck-box, .qty, .chip, .chip-btn, .seg button, .sp-step button, .durations label, .pc-acts a, .sb-acts a, .ck-amz, .rs-btn, .pc-row button, .pc-row input {
+  border-width: 1px !important; box-shadow: none !important; }
+.rb-label .out, .new-tag { text-transform: none !important; }
+.toon-foot { border-top: 1px solid var(--line) !important; }
+/* No mascot anywhere on the pages in the plain theme. */
+.meter-bulb, .rs-bulb, .toon-foot img { display: none !important; }
+.meter .big, .meter .big small { text-shadow: none !important; }
