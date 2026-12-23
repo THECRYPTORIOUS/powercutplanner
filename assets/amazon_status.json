@@ -1,25 +1,22 @@
 {
  "errors": [
-  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX S2000, 2010Wh 1500W Power Station, 10ms UPS, Home Backup | | Anker SOLIX C1000 Gen 2 with AC charging cable, 2000W 1024Wh Power Sta | Anker SO",
-  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | ECOFLOW DELTA 3 Max Power Station, 2048Wh with 400W Solar Panel | LiFe | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFL",
-  "no photo match for ecoflow-river3plus; Amazon returned 10: EF EcoFlow RIVER 3 Max Portable Power Station, 572Wh LFP Battery | 120 | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EF ECOFLOW Portable Power Station DELTA 3 Plus, 1024Wh LiFePO4 Battery | Power Station 1000W/666Wh, Mashine Portable Rechargeable Generator Inv | Ecoflow "
+  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | BLUETTI Elite 400 Portable Power Station,for Home Backup/Outage/RV/Cam | Anker SOLIX F3000, 3600W 3072Wh Power Station with 2x 400W Solar Panel | Anker SO",
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | AFERIY Haven3000 2048Wh Expandable Portable Power Station, Max 10240Wh | EcoFlow Delta 3 Max Powerstation 2048 Wh - 3000 W Solar Generator | Li | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | Anker SO"
  ],
- "message": "12 of 17 models priced, 17 with photos",
+ "message": "13 of 17 models priced, 18 with photos",
  "not_found": [],
  "not_priced": [
   "bluetti-elite100v2",
   "ecoflow-deltapro3",
   "jackery-1000plus-v2",
-  "jackery-2000plus-v2",
-  "jackery-2000v2"
+  "jackery-2000plus-v2"
  ],
  "ok": true,
- "since": "2026-12-23T08:41:52Z",
+ "since": "2026-12-23T21:31:04Z",
  "why_not_priced": {
   "bluetti-elite100v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "ecoflow-deltapro3": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
   "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
-  "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
-  "jackery-2000v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-"
+  "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-"
  }
 }
