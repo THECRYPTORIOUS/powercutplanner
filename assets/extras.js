@@ -83,8 +83,41 @@
   /* ---------- Amazon product photos (13 Dec 2026) ----------
      Pictures marked data-amz="<product id>" (compare page, homepage best value, price drops) swap our
      illustration for Amazon's own photo from /assets/amazon.json (Creators API). Amazon's rules: only while
-     the data is under 24 hours old (we use 23), and the photo always links to the Amazon listing. */
+     the data is under 24 hours old (we use 23), and the photo always links to the Amazon listing.
+     Models with no Amazon image can carry a local official photo in data-fallback-img (24 Dec 2026). */
   var amzPics = document.querySelectorAll("[data-amz]");
+  function clearPic(el) {
+    var svg = el.querySelector("svg");
+    if (svg) svg.remove();
+    var oldImg = el.querySelector("img.amz-photo");
+    if (!oldImg) return;
+    var wrap = oldImg.parentNode;
+    if (wrap && wrap !== el && wrap.tagName === "A") wrap.remove();
+    else oldImg.remove();
+  }
+  function setPhoto(el, src, href, alt, badge, caption) {
+    clearPic(el);
+    var img = document.createElement("img");
+    img.src = src; img.loading = "lazy"; img.decoding = "async"; img.className = "amz-photo";
+    img.alt = alt;
+    var a = el.tagName === "A" ? el : document.createElement("a");
+    a.href = href; a.rel = "sponsored nofollow noopener"; a.target = "_blank";
+    if (a !== el) { a.appendChild(img); el.insertBefore(a, el.firstChild); } else { a.insertBefore(img, a.firstChild); }
+    if (badge) { var b = document.createElement("span"); b.className = "amz-badge"; b.textContent = badge; a.appendChild(b); }
+    el.classList.add("has-photo");
+    var cap = el.querySelector("figcaption");
+    if (cap && caption) cap.textContent = caption;
+  }
+  function applyFallbacks() {
+    Array.prototype.forEach.call(amzPics, function (el) {
+      if (el.querySelector("img.amz-photo") && !el.querySelector("svg")) return;
+      var src = el.getAttribute("data-fallback-img"), href = el.getAttribute("data-fallback-href");
+      if (!src || !href) return;
+      var name = el.getAttribute("data-amz-name") || "Product";
+      setPhoto(el, src, href, name, "", el.getAttribute("data-fallback-cap") || "");
+    });
+  }
+  if (amzPics.length) applyFallbacks();
   if (amzPics.length && window.fetch) {
     fetch("/assets/amazon.json", { cache: "no-cache" })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -98,20 +131,12 @@
           if ((!it || !it.img) && from) { it = d.items[from]; badge = el.getAttribute("data-amz-badge") || ""; }
           if (!it || !it.img || !it.asin || String(it.img).indexOf("https://") !== 0) return;
           var href = "https://www.amazon.co.uk/dp/" + encodeURIComponent(it.asin) + "?tag=powercutplan-21";   // the listing the photo came from
-          var svg = el.querySelector("svg"), name = el.getAttribute("data-amz-name") || "Product";
-          var img = document.createElement("img");
-          img.src = it.img; img.loading = "lazy"; img.decoding = "async"; img.className = "amz-photo";
-          img.alt = badge ? name.replace(/\s*\+.*$/, "") + " main unit on Amazon (this bundle adds " + badge.replace(/^\+\s*/, "") + ")" : name + " on Amazon";
-          var a = el.tagName === "A" ? el : document.createElement("a");
-          a.href = href; a.rel = "sponsored nofollow noopener"; a.target = "_blank";
-          if (svg) svg.remove();
-          if (a !== el) { a.appendChild(img); el.insertBefore(a, el.firstChild); } else { a.insertBefore(img, a.firstChild); }
-          if (badge) { var b = document.createElement("span"); b.className = "amz-badge"; b.textContent = badge; a.appendChild(b); }
-          el.classList.add("has-photo");
-          var cap = el.querySelector("figcaption");
-          if (cap) cap.textContent = badge ? "Photo: Amazon (main unit)" : "Photo: Amazon";
+          var name = el.getAttribute("data-amz-name") || "Product";
+          var alt = badge ? name.replace(/\s*\+.*$/, "") + " main unit on Amazon (this bundle adds " + badge.replace(/^\+\s*/, "") + ")" : name + " on Amazon";
+          setPhoto(el, it.img, href, alt, badge, badge ? "Photo: Amazon (main unit)" : "Photo: Amazon");
         });
       })
-      .catch(function () {});
+      .catch(function () {})
+      .then(applyFallbacks);
   }
 })();

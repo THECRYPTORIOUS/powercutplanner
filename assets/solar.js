@@ -387,7 +387,7 @@
         '<div class="kr-num"><b>' + money(row.save) + '</b><span>a year</span></div>' +
         '<div class="kr-num"><b>' + (row.y === null ? "–" : (Math.round(row.y * 10) / 10).toFixed(1)) + '</b><span>years to pay back</span></div>' +
         '<div class="kr-act"><button type="button" class="kr-use" data-id="' + k.id + '"' + (isCur ? ' disabled' : '') + '>' + (isCur ? "In the calculator" : "Use this kit") + '</button>' +
-        '<a class="kr-shop" href="' + k.url + '" rel="nofollow noopener" target="_blank">Shop at ' + k.where + '</a></div>' +
+        '<a class="kr-shop" href="' + k.url + '" rel="' + (k.id === "ecoflow-1000" ? "sponsored noopener" : "nofollow noopener") + '" target="_blank">Shop at ' + k.where + '</a></div>' +
         '</li>';
     });
     $("kits-body").innerHTML = html;
