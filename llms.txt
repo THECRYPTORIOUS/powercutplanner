@@ -6,7 +6,7 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 
 ## Calculators
 - [Power station calculator](https://powercutplanner.co.uk/): Tick what you'd keep running in a power cut, choose how long, and see how much battery you need and which power stations can actually do it.
-- [Food and water stockpile calculator](https://powercutplanner.co.uk/stockpile-calculator/): 72-hour UK calculator: 3 litres of water per person per day, plus food, pets and babies, from Be Ready advice. Includes a shopping list.
+- [Food and water stockpile calculator](https://powercutplanner.co.uk/stockpile-calculator/): For 3 days, keep 9 litres of drinking water per person (3 litres a day), or 30 litres each if you also want water for cooking and washing. Food should need no cooking or fridge: tins, cereal bars, crackers and long-life milk. For 2 weeks, multiply those amounts. Use the calculator below for your household, including pets and babies.
 - [How much would plug-in solar save you?](https://powercutplanner.co.uk/plug-in-solar/): Work out what a plug-in solar kit would save you in the UK: yearly savings, payback time and which of 20 kits pays back fastest for your home.
 - [Will a home battery keep your power on in a power cut?](https://powercutplanner.co.uk/home-battery-calculator/): Only if it's set up for backup. Most home batteries switch off with the grid, even when they're full. The ones that keep going power a backup socket or a few circuits, and how long they last depends on how full the battery is when the power goes off.
 
@@ -29,7 +29,7 @@ Power Cut Planner earns a small commission from Amazon links (see the affiliate 
 - [Community resilience groups and warm hubs](https://powercutplanner.co.uk/community-resilience/): Practical guidance for UK community resilience groups, parish councils and warm hubs, with a printable A4 poster covering 105, the Priority Services Register, 72-hour readiness and checking on neighbours.
 
 ## Compare
-- [Best power stations for home backup, ranked by price per kWh](https://powercutplanner.co.uk/power-stations/): 22 UK power stations from £390 per kWh. Cheapest 1 kWh: Jackery 1000 v2 at £499. Cheapest 2 kWh: Anker S2000 at £849. Ranked by price per kWh.
+- [Best power stations for home backup, ranked by price per kWh](https://powercutplanner.co.uk/power-stations/): Best value right now, ranked by price per kWh among models you can order or pre-order: about 1 kWh, Jackery Explorer 1000 v2 at £499 (£466 per kWh) (pre-order: check the delivery date); about 2 kWh, Anker SOLIX S2000 at £849 (£422 per kWh); 3 kWh and up, Jackery Explorer 2000 Plus v2 + 2 Battery Pack 2000 at £2,397 (£390 per kWh) (pre-order: check the delivery date). Prices checked 22 December 2026.
 - [Power station price drops this week](https://powercutplanner.co.uk/price-drops/): Which portable power stations got cheaper this week at UK brand stores and big retailers. Every price checked every Tuesday.
 - [Power station deals after Black Friday 2026: the best value in the UK](https://powercutplanner.co.uk/black-friday-power-station-deals/): Power station deals still running after Black Friday, ranked by price per kWh, with which models are in stock and which are pre-orders.
 - [How much do plug-in solar panels cost? UK kits compared](https://powercutplanner.co.uk/plug-in-solar/kits/): 20 plug-in solar kits sold in the UK, ranked by payback, with prices, panel watts, price per watt and ENA register links.
