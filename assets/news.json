@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "items": [
+    {
+      "date": "2026-12-23",
+      "title": "Northern Powergrid on standby as strong winds forecast over Christmas",
+      "summary": "Northern Powergrid has moved to increased readiness, with support teams on standby, as gusts of over 50mph are forecast for exposed northern and western areas such as the Pennines between 23 and 26 December. It advises keeping a torch, spare batteries and a charged power bank to hand, calling 105 to report a power cut, and signing up for its free priority services support if you rely on electricity for medical or care needs.",
+      "source": "York Press via Yahoo News UK",
+      "url": "https://uk.news.yahoo.com/power-cuts-threatened-over-christmas-095500703.html"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Overhead line fault cuts power to 3,600 properties near Gravesend",
+      "summary": "A fault on UK Power Networks' overhead lines cut power to 3,634 customers in Longfield, Ash-cum-Ridley and Cobham in Kent just after midday on 22 December, and falling cables set part of a field alight. Engineers restored most supplies in stages within about 80 minutes; affected customers can call UK Power Networks free on 0800 316 3105.",
+      "source": "KentOnline",
+      "url": "https://www.kentonline.co.uk/gravesend/news/thousands-of-homes-hit-by-power-cut-as-engineers-investigate-348735/"
+    },
     {
       "date": "2026-12-16",
       "title": "NESO tells MPs it is confident in supply, without absolute guarantees",
@@ -28,20 +42,6 @@
       "summary": "The Department for Energy Security and Net Zero has set out how government, regulators and industry will prepare for and recover from storms, cyber attacks and other shocks to Britain's energy supply. Plans include a single coordinator for major gas and electricity emergencies (subject to legislation), a review of how power is restored after big outages, and work on how home solar and batteries can help households during disruption.",
       "source": "Department for Energy Security and Net Zero",
       "url": "https://www.gov.uk/government/publications/energy-resilience-strategy"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "Official report says electricity supply should stay secure this winter",
-      "summary": "The annual security of supply report from DESNZ and Ofgem, published on 9 December, forecasts 5.9 GW (9.5%) of spare capacity above typical cold-weather peak demand, with expected supply shortfalls of under 0.1 hours a year against a three-hour standard. It says NESO's alerts asking generators for extra power are routine and do not mean supply is at risk.",
-      "source": "DESNZ and Ofgem",
-      "url": "https://www.gov.uk/government/publications/statutory-security-of-supply-report-2026"
-    },
-    {
-      "date": "2026-12-03",
-      "title": "NIE Networks launches winter campaign to help homes prepare for storms",
-      "summary": "Northern Ireland's network operator is urging households to keep a working torch and spare batteries, learn how to open electric gates by hand and charge electric cars before severe weather, and asking rural customers to service backup generators. Report a power cut on 03457 643 643; anyone who relies on electricity for medical needs can join its Customer Care Register.",
-      "source": "NIE Networks via NI Chamber",
-      "url": "https://www.nichamber.com/member-news/nie-networks-launches-winter-2026-campaign-to-help-customers-get-storm-ready/"
     }
   ]
 }
