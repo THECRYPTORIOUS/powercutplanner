@@ -1,5 +1,24 @@
 {
- "message": "Amazon said no (HTTP 429: {\"message\":\"Request rate limit exceeded. Learn more: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/concepts/api-rates\",\"type\":\"ThrottleException\"}). For the first 48 hours after the credential was made this is expected.",
- "ok": false,
- "since": "2026-12-24T08:43:36Z"
+ "errors": [
+  "no photo match for anker-f3800; Amazon returned 10: Anker SOLIX F3000 Portable Power Station, 3072Wh, 3600W, 230V Output | | Anker SOLIX F3000, 3600W 3072Wh Power Station with 2x 400W Solar Panel | Anker SOLIX C2000 Gen 2 with Car Charging Cable, 2400W 2048Wh Power St | Anker SOLIX S2000, 2010Wh 1500W Power Station, 10ms UPS, Home Backup | | BLUETTI ",
+  "no photo match for ecoflow-delta2max; Amazon returned 10: EF ECOFLOW DELTA 3 Max Portable Power Station, 2048Wh LiFePO\u2084 Battery  | ECOFLOW DELTA 3 Max Power Station, 2048Wh with 400W Solar Panel | LiFe | AFERIY Haven3000 2048Wh Expandable Portable Power Station, Max 10240Wh | EF ECOFLOW DELTA 3 Classic Portable Power Station, 1024Wh LiFePO4 Batt | EcoFlow "
+ ],
+ "message": "12 of 17 models priced, 18 with photos",
+ "not_found": [],
+ "not_priced": [
+  "bluetti-elite100v2",
+  "dji-power2000",
+  "ecoflow-deltapro3",
+  "jackery-1000plus-v2",
+  "jackery-2000plus-v2"
+ ],
+ "ok": true,
+ "since": "2026-12-24T16:24:33Z",
+ "why_not_priced": {
+  "bluetti-elite100v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "dji-power2000": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "ecoflow-deltapro3": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-1000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-",
+  "jackery-2000plus-v2": "no GBP price: buybox=True amount=None None condition=New availability=OUT_OF_STOCK seller=-"
+ }
 }

@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-23T21:31:04Z",
+ "fetched": "2026-12-24T16:24:33Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -69,7 +69,7 @@
   "dji-power1000v2": {
    "asin": "B0FC6M4HPX",
    "avail": "IN_STOCK_SCARCE",
-   "avail_msg": "Only 14 left in stock.",
+   "avail_msg": "Only 13 left in stock.",
    "img": "https://m.media-amazon.com/images/I/316cPRwNpZL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -79,14 +79,13 @@
   },
   "dji-power2000": {
    "asin": "B0F2T4JKLP",
-   "avail": "LEADTIME",
-   "avail_msg": "Usually dispatched within 3 to 4 days",
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/31yfD57fhLL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 959.0,
-   "seller": "SkyPro store",
-   "was": 991.0
+   "price": null,
+   "seller": null,
+   "was": null
   },
   "ecoflow-delta3classic": {
    "asin": "B0GMCHYHQR",
