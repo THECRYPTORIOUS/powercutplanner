@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-25T08:54:39Z",
+ "fetched": "2026-12-25T21:33:02Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -69,13 +69,13 @@
   "dji-power1000v2": {
    "asin": "B0FC6M4HPX",
    "avail": "IN_STOCK_SCARCE",
-   "avail_msg": "Only 12 left in stock.",
+   "avail_msg": "Only 13 left in stock.",
    "img": "https://m.media-amazon.com/images/I/316cPRwNpZL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 559.0,
+   "price": 579.0,
    "seller": "EnerVolt Hub",
-   "was": 579.0
+   "was": null
   },
   "dji-power2000": {
    "asin": "B0F2T4JKLP",
