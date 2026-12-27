@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-26T15:14:12Z",
+ "fetched": "2026-12-27T02:28:48Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -57,14 +57,13 @@
   },
   "bluetti-elite200v2": {
    "asin": "B0DRFZ8C31",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/41uN0KrLsSL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 1199.0,
-   "seller": "BLUETTI UK",
-   "was": 1399.0
+   "price": null,
+   "seller": null,
+   "was": null
   },
   "dji-power1000v2": {
    "asin": "B0FC6M4HPX",
@@ -79,13 +78,13 @@
   },
   "dji-power2000": {
    "asin": "B0F2T4JKLP",
-   "avail": "LEADTIME",
-   "avail_msg": "Usually dispatched within 3 to 4 days",
+   "avail": "IN_STOCK",
+   "avail_msg": "In stock",
    "img": "https://m.media-amazon.com/images/I/31yfD57fhLL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
    "price": 959.0,
-   "seller": "SkyPro store",
+   "seller": "EnerVolt Hub",
    "was": 991.0
   },
   "ecoflow-delta3classic": {
