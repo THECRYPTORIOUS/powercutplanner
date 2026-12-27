@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-27T02:28:48Z",
+ "fetched": "2026-12-27T16:35:57Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -43,7 +43,7 @@
    "img_w": 160,
    "price": 849.0,
    "seller": "Anker SOLIX - EU",
-   "was": 1099.0
+   "was": null
   },
   "bluetti-elite100v2": {
    "asin": "B0F9PKNWS1",
