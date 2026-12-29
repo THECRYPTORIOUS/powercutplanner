@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-28T07:58:54Z",
+ "fetched": "2026-12-29T02:19:54Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -85,7 +85,7 @@
    "img_w": 160,
    "price": 959.0,
    "seller": "EnerVolt Hub",
-   "was": 991.0
+   "was": 991.49
   },
   "ecoflow-delta3classic": {
    "asin": "B0GMCHYHQR",
@@ -111,13 +111,12 @@
   },
   "ecoflow-delta3plus": {
    "asin": "B0DFPW2Y2C",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/31geynrhirL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 699.0,
-   "seller": "EcoFlow Germany GmbH",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "ecoflow-deltapro3": {
