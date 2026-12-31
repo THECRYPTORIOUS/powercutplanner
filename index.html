@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://powercutplanner.co.uk/">
 <meta property="og:title" content="How big a power station do you need for a power cut?">
 <meta property="og:description" content="Tick what you'd keep running, choose how long, and see which power stations can actually do it.">
+<meta name="twitter:title" content="How big a power station do you need for a power cut?">
+<meta name="twitter:description" content="Tick what you'd keep running, choose how long, and see which power stations can actually do it.">
 <meta property="og:url" content="https://powercutplanner.co.uk/">
 <meta property="og:site_name" content="Power Cut Planner | powercutplanner.co.uk">
 <meta property="og:type" content="website">
@@ -132,13 +134,13 @@ h1 {
 /* Grid */
 .layout {
   display: grid; gap: 22px; padding-top: 22px; padding-bottom: 40px;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "picker" "readout" "matches" "notes";
 }
-.readout { grid-area: readout; }
-.picker { grid-area: picker; }
-.matches { grid-area: matches; }
-.notes { grid-area: notes; }
+.readout { grid-area: readout; min-width: 0; }
+.picker { grid-area: picker; min-width: 0; }
+.matches { grid-area: matches; min-width: 0; }
+.notes { grid-area: notes; min-width: 0; }
 @media (min-width: 920px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -154,10 +156,10 @@ h2 {
 }
 .step { color: var(--lamp-ink); margin-right: 6px; }
 .sub { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
 
 /* Duration */
-.durations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 16px; padding: 0; border: 0; }
+.durations { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 16px; padding: 0; border: 0; min-width: 0; }
 .durations legend { font-weight: 600; font-size: .9rem; margin-bottom: 8px; padding: 0; }
 .durations input { position: absolute; opacity: 0; pointer-events: none; }
 .durations label {
@@ -169,15 +171,15 @@ h2 {
 .durations input:focus-visible + label { outline: 3px solid var(--lamp); outline-offset: 2px; }
 
 /* Appliances: tappable picture tiles */
-.apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(128px, 100%), 1fr)); min-width: 0; }
 .tile {
   position: relative; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface);
-  transition: border-color .15s, background-color .15s, box-shadow .2s, transform .12s;
+  transition: border-color .15s, background-color .15s, box-shadow .2s, transform .12s; min-width: 0;
 }
 .tile .tcb { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .tile label { display: flex; flex-direction: column; gap: 4px; padding: 12px 10px 10px; min-height: 108px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .tile .ic { width: 34px; height: 34px; color: var(--muted); transition: color .2s, filter .2s, transform .2s; }
-.tile .tname { font-weight: 600; font-size: .92rem; line-height: 1.2; margin-top: 4px; padding-right: 18px; }
+.tile .tname { font-weight: 600; font-size: .92rem; line-height: 1.2; margin-top: 4px; padding-right: 18px; overflow-wrap: anywhere; }
 .tile .twh { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
 .tile .twh.hot { color: var(--bad); font-weight: 500; }
 .tile .tick {
@@ -244,13 +246,13 @@ h2 {
 .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--muted); margin: 0 0 10px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 8px; border-radius: 2px; display: inline-block; }
-.pps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.pp { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.pps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.pp { padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: 0; }
 .pp.best { border-color: var(--good); box-shadow: 0 0 0 1px var(--good) inset; }
 .pp .row1 { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .pp .title { font-weight: 600; line-height: 1.25; }
 .pp .brandname { display: block; font-family: var(--display); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: .78rem; color: var(--muted); }
-.pp .spec { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.pp .spec { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin: 6px 0 10px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .chip { flex: none; font-size: .75rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
 .chip.good { background: var(--good-soft); color: var(--good); }
 .chip.warn { background: var(--warn-soft); color: var(--warn); }
@@ -265,7 +267,7 @@ h2 {
 .bar .more { position: absolute; right: -2px; top: 50%; transform: translateY(-50%); font-size: .7rem; color: var(--surface); padding-right: 4px; font-weight: 600; }
 .axis { position: relative; height: 16px; font-family: var(--mono); font-size: .68rem; color: var(--muted); margin-top: 3px; }
 .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-.pp .row3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.pp .row3 { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; min-width: 0; }
 .pp .runtime { font-size: .92rem; }
 .pp .runtime b { font-weight: 600; }
 .pp .why { font-size: .85rem; color: var(--bad); margin-top: 6px; }
@@ -277,7 +279,7 @@ h2 {
 .pp .thumb.photo a { display: block; position: relative; width: 100%; height: 100%; }
 .pp .thumb.photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .pp .amz-badge { position: absolute; right: 2px; bottom: 2px; background: #11183a; color: #fff; font-size: .6rem; font-weight: 700; line-height: 1; padding: 3px 4px; border-radius: 5px; }
-.pp .acts { display: inline-flex; align-items: center; gap: 12px; }
+.pp .acts { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 100%; min-width: 0; }
 .pp .details { font-size: .88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .pp .amz { font-size: .88rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .pp .details:hover { color: var(--ink); }
@@ -288,7 +290,7 @@ h2 {
 .pp .amz-asof p { margin: 4px 0 0; }
 .btn {
   display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-weight: 600; font-size: .88rem;
-  padding: 7px 12px; border-radius: 8px; background: var(--ink); color: var(--surface); white-space: nowrap;
+  padding: 7px 12px; border-radius: 8px; background: var(--ink); color: var(--surface); white-space: nowrap; max-width: 100%;
 }
 .btn:hover { background: var(--lamp); color: #1A1200; }
 .small { font-size: .8rem; color: var(--muted); }
@@ -369,7 +371,7 @@ header.top {
     repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
   color: #E9EEF1; padding-top: 30px; padding-bottom: 34px; border-bottom: 3px solid var(--meter-ink);
 }
-.hero { display: grid; gap: 26px; grid-template-columns: 1fr; }
+.hero { display: grid; gap: 26px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 920px) { .hero { grid-template-columns: 1.15fr 1fr; align-items: center; } }
 .alert-tag {
   display: inline-flex; align-items: center; gap: 9px; margin: 0 0 16px;
@@ -892,6 +894,7 @@ footer p { max-width: 75ch; margin: 0 0 8px; }
   </ol>
   <p class="balance">There's no specific threat to the grid, and the grid operator expects electricity supplies to <a href="https://www.neso.energy/news/britains-electricity-supplies-expected-remain-secure-winter">stay secure this winter</a>. Storms still cause most long power cuts. The advice is to be ready anyway, because when the power goes, help goes first to the people who need it most.</p>
   <p><a class="cta" href="guides/why-the-government-says-prepare-for-power-cuts/">Read what the government says to keep at home →</a></p>
+  <p>If you are choosing backup, compare <a href="guides/best-1kwh-2kwh-3kwh-power-station/">the best 1kWh, 2kWh and 3kWh power stations</a>, <a href="guides/ecoflow-vs-anker-solix-vs-jackery/">EcoFlow vs Anker SOLIX vs Jackery</a>, the <a href="guides/anker-solix/">Anker SOLIX UK range</a>, and <a href="guides/power-backup-for-home/">power backup for home</a>. Parish councils and warm hubs can use the <a href="community-resilience/">community resilience guide</a>.</p>
 </section>
 
 <div class="toon-foot"><div class="wrap"><img src="assets/mascot/mascot-wave.svg" alt="Power Cut Planner lightbulb mascot" width="110" height="140" loading="lazy"><p>Flicky says: stay switched on.</p></div></div>
@@ -1887,7 +1890,7 @@ function renderNotes(r) {
   if (r.ac) notes.push({ html: "<b>Switch the plug sockets off when you can.</b> A power station uses about " + IDLE_W + " W just keeping its plug sockets on. If you're only charging phones overnight, turn the AC output off and use the USB sockets." });
   if (s.campfridge.on) notes.push({ html: "<b>12 V camping fridges are very efficient.</b> Plug it into the 12 V car socket rather than a plug socket, and keep it somewhere cool. Pre-chill it before a power cut if you can." });
   notes.push({ html: "<b>Charge it before you need it.</b> Top the power station up every few months and before storms are forecast." });
-  notes.push({ html: '<b>Report a power cut on 105.</b> It\'s free in England, Scotland and Wales. The government\'s <a href="https://prepare.campaign.gov.uk/be-informed-about-hazards/power-cuts/">power cut advice</a> also suggests keeping a torch, spare batteries and a battery or wind-up radio.' });
+  notes.push({ html: '<b>Report a power cut on 105.</b> It\'s free in England, Scotland and Wales. The government\'s <a href="https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/">power cut advice</a> also suggests keeping a torch, spare batteries and a battery or wind-up radio.' });
   const ul = document.getElementById("notes");
   ul.innerHTML = "";
   for (const n of notes) {
