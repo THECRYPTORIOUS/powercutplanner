@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-30T11:46:19Z",
+ "fetched": "2026-12-31T07:19:25Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
@@ -58,13 +58,12 @@
   },
   "bluetti-elite200v2": {
    "asin": "B0DRFZ8C31",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/41uN0KrLsSL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 1199.0,
-   "seller": "BLUETTI UK",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "dji-power1000v2": {
@@ -87,7 +86,7 @@
    "img_w": 160,
    "price": 959.0,
    "seller": "EnerVolt Hub",
-   "was": 991.49
+   "was": 989.78
   },
   "ecoflow-delta3classic": {
    "asin": "B0GMCHYHQR",
@@ -142,13 +141,12 @@
   },
   "jackery-1000plus-v2": {
    "asin": "B0HMKZBN1R",
-   "avail": "AVAILABLE_DATE",
-   "avail_msg": null,
+   "avail": null,
    "img": "https://m.media-amazon.com/images/I/311aPb7deyL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 649.0,
-   "seller": "Jackery UK",
+   "price": null,
+   "seller": null,
    "was": null
   },
   "jackery-1000v2": {
@@ -190,9 +188,9 @@
    "img": "https://m.media-amazon.com/images/I/41ETI7ua9iL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
-   "price": 1599.0,
+   "price": 1799.0,
    "seller": "Jackery UK",
-   "was": 1799.0
+   "was": null
   }
  },
  "marketplace": "www.amazon.co.uk"
