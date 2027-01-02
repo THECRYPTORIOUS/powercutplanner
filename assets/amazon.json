@@ -1,10 +1,10 @@
 {
- "fetched": "2027-01-01T10:13:23Z",
+ "fetched": "2027-01-02T00:04:48Z",
  "items": {
   "anker-c1000-gen2": {
    "asin": "B0FN7MSY4L",
-   "avail": "IN_STOCK_SCARCE",
-   "avail_msg": "Only 10 left in stock.",
+   "avail": "IN_STOCK",
+   "avail_msg": "In stock",
    "img": "https://m.media-amazon.com/images/I/31mj2VZ++AL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
@@ -36,8 +36,8 @@
   },
   "anker-s2000": {
    "asin": "B0GY4TQ2P8",
-   "avail": "IN_STOCK",
-   "avail_msg": "In stock",
+   "avail": "IN_STOCK_SCARCE",
+   "avail_msg": "Only 10 left in stock.",
    "img": "https://m.media-amazon.com/images/I/41z69Le+UAL._SL160_.jpg",
    "img_h": 160,
    "img_w": 160,
